@@ -45,7 +45,7 @@ body.locked{overflow:hidden;height:100svh;touch-action:none}
 @keyframes shimmer{to{background-position:-220% center}}
 
 /* ---------- App frame ---------- */
-#app{position:relative;width:var(--w);margin:0 auto;overflow:hidden;
+#app{position:relative;width:var(--w);margin:0 auto;overflow:hidden;overflow:clip;
   box-shadow:0 0 80px rgba(0,0,0,.6);background:var(--maroon)}
 #progress{position:fixed;top:0;left:50%;width:var(--w);height:2px;z-index:40;
   transform:translateX(-50%);pointer-events:none}
@@ -382,6 +382,31 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
 .thanks{font-size:30px;margin-top:40px}
 .btn-row{display:flex;flex-direction:column;align-items:center;gap:0}
 
+/* ---------- COUPLE STORY (scroll-driven scene) ---------- */
+#story{position:relative;height:300vh;background:#2a0509;overflow:clip}
+.story-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story-stage > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.story-cap{position:absolute;left:0;right:0;top:7%;height:120px;z-index:2;pointer-events:none;text-align:center}
+.story-cap > div{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(16px);
+  transition:opacity .7s ease,transform .9s var(--ease-out);text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.story-cap > div.on{opacity:1;transform:none}
+.story-cap .t1{font-family:"Pinyon Script",cursive;font-size:44px;line-height:1.1}
+.story-cap .t1.bn{font-family:"Tiro Bangla",serif;font-size:34px;line-height:1.35}
+.story-cap .t2{font-size:17px;font-style:italic;color:#f4dcae;margin-top:4px}
+.story-cap .t2.bn{font-style:normal;font-size:16px}
+.story-cap .t3{font-family:Cinzel,serif;font-size:11px;letter-spacing:.4em;color:var(--gold);margin-top:8px;padding-left:.4em}
+#story .star{animation:twinkle var(--tw,3s) ease-in-out infinite;animation-delay:var(--td,0s)}
+@keyframes twinkle{50%{opacity:.25}}
+#story .sway{transform-box:fill-box;transform-origin:50% 100%;animation:leafSway 5s ease-in-out infinite alternate}
+@keyframes leafSway{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
+#story .glowdot{animation:twinkle 2.4s ease-in-out infinite;animation-delay:var(--td,0s)}
+#story .heart{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+#story.pose .heart{animation:heartUp 3.2s ease-out infinite;animation-delay:var(--hd,0s)}
+@keyframes heartUp{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--hx,0px),-120px) scale(1.15)}}
+#story .sparkle{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+#story.drishti .sparkle{animation:spark 1.6s ease-out infinite;animation-delay:var(--sd,0s)}
+@keyframes spark{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:1}100%{opacity:0;transform:scale(1.2) rotate(90deg)}}
+
 @keyframes spin{to{transform:rotate(360deg)}}
 
 @media (prefers-reduced-motion:reduce){
@@ -587,6 +612,195 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
           CALENDAR
         </button>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= COUPLE STORY: scroll moves the couple ================= -->
+  <section id="story" aria-label="Sumit and Arpita come together">
+    <div class="story-stage">
+      <div class="story-cap" aria-live="polite">
+        <div data-cap="0"><div class="t1 gold-text">Two Hearts</div><div class="t2 bn">দুটি হৃদয়, একটি পথ</div></div>
+        <div data-cap="1"><div class="t1 bn gold-text">শুভদৃষ্টি</div><div class="t2">the first auspicious glance</div></div>
+        <div data-cap="2"><div class="t1 bn gold-text">মালাবদল</div><div class="t2">garlands for a lifetime</div></div>
+        <div data-cap="3"><div class="t1 gold-text">Sumit &amp; Arpita</div><div class="t3">14 · 02 · 2027</div></div>
+      </div>
+
+      <svg viewBox="0 0 400 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a0509"/><stop offset=".16" stop-color="#3a0d2c"/>
+            <stop offset=".4" stop-color="#6e2547"/><stop offset=".6" stop-color="#c25a5c"/><stop offset=".74" stop-color="#ef9f6c"/>
+          </linearGradient>
+          <radialGradient id="warmG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd99a" stop-opacity=".85"/><stop offset=".45" stop-color="#ffb070" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a5a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="moonG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6dd" stop-opacity=".9"/><stop offset=".3" stop-color="#ffe3b0" stop-opacity=".35"/><stop offset="1" stop-color="#ffe3b0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="groundG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1424"/><stop offset=".55" stop-color="#34091a"/><stop offset="1" stop-color="#2a0509"/></linearGradient>
+          <linearGradient id="cloudG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3b8"/><stop offset="1" stop-color="#c76a78"/></linearGradient>
+          <radialGradient id="skinG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ffd9bb"/><stop offset=".7" stop-color="#efb48c"/><stop offset="1" stop-color="#e2a07a"/></radialGradient>
+          <linearGradient id="silkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset=".6" stop-color="#f1dcae"/><stop offset="1" stop-color="#dcc08a"/></linearGradient>
+          <linearGradient id="sareeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0303a"/><stop offset=".55" stop-color="#b8121f"/><stop offset="1" stop-color="#8a0a16"/></linearGradient>
+          <linearGradient id="pillarG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8741f"/><stop offset=".45" stop-color="#f6e2a6"/><stop offset="1" stop-color="#9a6a1c"/></linearGradient>
+          <symbol id="banana" viewBox="0 0 120 230" overflow="visible">
+            <path d="M58 230 Q54 170 60 120 L68 120 Q66 170 70 230Z" fill="#6b5a2a" stroke="#3a2a14" stroke-width="1.2"/>
+            <g class="sway"><path d="M62 130 Q10 90 -20 20 Q30 50 66 122Z" fill="#3f8a34" stroke="#24561d" stroke-width="1.2"/><path d="M62 128 Q18 80 -14 26" fill="none" stroke="#7fc26a" stroke-width="1.3"/></g>
+            <g class="sway" style="animation-delay:-1.6s"><path d="M64 126 Q110 70 140 4 Q96 40 60 120Z" fill="#4a9a3c" stroke="#24561d" stroke-width="1.2"/><path d="M64 124 Q104 66 134 12" fill="none" stroke="#8fd27a" stroke-width="1.3"/></g>
+            <g class="sway" style="animation-delay:-3s"><path d="M63 124 Q60 60 70 -10 Q82 60 67 124Z" fill="#56a846" stroke="#24561d" stroke-width="1.2"/></g>
+          </symbol>
+        </defs>
+
+        <!-- sky, moon, stars, clouds -->
+        <rect width="400" height="820" fill="url(#skyG)"/>
+        <g id="stars"></g>
+        <circle cx="318" cy="150" r="70" fill="url(#moonG)"/>
+        <circle cx="318" cy="150" r="17" fill="#fff6e0"/>
+        <g id="cloudA" opacity=".55">
+          <g transform="translate(30 250)"><circle cx="0" cy="0" r="26" fill="url(#cloudG)"/><circle cx="34" cy="-14" r="34" fill="url(#cloudG)"/><circle cx="72" cy="-4" r="28" fill="url(#cloudG)"/><circle cx="102" cy="6" r="20" fill="url(#cloudG)"/><rect x="0" y="0" width="104" height="26" fill="url(#cloudG)"/></g>
+        </g>
+        <g id="cloudB" opacity=".42">
+          <g transform="translate(250 330)"><circle cx="0" cy="0" r="20" fill="url(#cloudG)"/><circle cx="28" cy="-12" r="28" fill="url(#cloudG)"/><circle cx="60" cy="-2" r="22" fill="url(#cloudG)"/><rect x="0" y="0" width="64" height="20" fill="url(#cloudG)"/></g>
+        </g>
+
+        <!-- hills with village lights -->
+        <path d="M0 500 Q60 456 128 486 T250 476 T400 492 V820 H0Z" fill="#5a1d3c" opacity=".9"/>
+        <path d="M0 540 Q90 506 170 532 T330 522 T400 532 V820 H0Z" fill="#43122c"/>
+        <g fill="#ffcf7a"><circle class="glowdot" cx="66" cy="512" r="1.6" style="--td:-.4s"/><circle class="glowdot" cx="96" cy="506" r="1.3" style="--td:-1.2s"/><circle class="glowdot" cx="292" cy="518" r="1.6" style="--td:-.8s"/><circle class="glowdot" cx="318" cy="512" r="1.2" style="--td:-1.8s"/></g>
+
+        <!-- warm mandap light -->
+        <ellipse cx="200" cy="560" rx="250" ry="210" fill="url(#warmG)"/>
+
+        <!-- ground + alpana platform -->
+        <rect x="0" y="600" width="400" height="220" fill="url(#groundG)"/>
+        <ellipse cx="200" cy="652" rx="176" ry="36" fill="#f6ead2"/>
+        <ellipse cx="200" cy="652" rx="176" ry="36" fill="none" stroke="#c8162c" stroke-width="2.4"/>
+        <ellipse cx="200" cy="652" rx="160" ry="29" fill="none" stroke="#c8162c" stroke-width="1" stroke-dasharray="2 5"/>
+        <ellipse cx="200" cy="652" rx="118" ry="20" fill="none" stroke="#c8162c" stroke-width="1.6"/>
+        <ellipse cx="200" cy="652" rx="60" ry="10" fill="none" stroke="#c8162c" stroke-width="1.2" stroke-dasharray="6 4"/>
+        <g id="alpanaDots" fill="#c8162c"></g>
+
+        <!-- mandap: pillars, canopy, marigold swags, banana plants -->
+        <use href="#banana" x="-34" y="420" width="120" height="230"/>
+        <use href="#banana" x="-34" y="420" width="120" height="230" transform="translate(400 0) scale(-1 1)"/>
+        <rect x="44" y="330" width="14" height="318" rx="4" fill="url(#pillarG)" stroke="#5a3826" stroke-width="1"/>
+        <rect x="342" y="330" width="14" height="318" rx="4" fill="url(#pillarG)" stroke="#5a3826" stroke-width="1"/>
+        <g fill="#c8162c"><rect x="42" y="400" width="18" height="6" rx="2"/><rect x="42" y="500" width="18" height="6" rx="2"/><rect x="340" y="400" width="18" height="6" rx="2"/><rect x="340" y="500" width="18" height="6" rx="2"/></g>
+        <path d="M24 336 Q200 246 376 336 L376 352 Q200 266 24 352Z" fill="#7a1222" stroke="#d4a84b" stroke-width="2"/>
+        <path d="M24 352 Q200 266 376 352" fill="none" stroke="#f6e2a6" stroke-width="1" stroke-dasharray="1 6" stroke-linecap="round"/>
+        <g id="swags"></g>
+
+        <!-- couple -->
+        <g id="groom" transform="translate(-80 640)">
+          <ellipse cx="0" cy="2" rx="40" ry="8" fill="rgba(0,0,0,.3)"/>
+          <g id="gFootL"><ellipse cx="-13" cy="-5" rx="11" ry="6" fill="#d4a84b" stroke="#5a3826" stroke-width="1.4"/></g>
+          <g id="gFootR"><ellipse cx="13" cy="-5" rx="11" ry="6" fill="#d4a84b" stroke="#5a3826" stroke-width="1.4"/></g>
+          <path d="M-32 -78 L32 -78 Q36 -40 36 -9 Q0 -3 -36 -9 Q-36 -40 -32 -78Z" fill="#fffaf0" stroke="#5a3826" stroke-width="1.6"/>
+          <path d="M-6 -76 Q-4 -42 -10 -8 M6 -76 Q10 -42 4 -8" fill="none" stroke="#e6d6b4" stroke-width="1.4"/>
+          <path d="M-36 -11 Q0 -5 36 -11" fill="none" stroke="#c99434" stroke-width="3"/>
+          <path d="M-36 -150 Q0 -160 36 -150 Q44 -110 42 -70 Q0 -62 -42 -70 Q-44 -110 -36 -150Z" fill="url(#silkG)" stroke="#5a3826" stroke-width="1.6"/>
+          <path d="M-10 -155 L0 -141 L10 -155" fill="none" stroke="#5a3826" stroke-width="1.3"/>
+          <g fill="#c99434"><circle cx="0" cy="-134" r="2"/><circle cx="0" cy="-122" r="2"/><circle cx="0" cy="-110" r="2"/></g>
+          <path d="M-30 -153 Q-6 -120 30 -74 L40 -82 Q6 -124 -18 -157Z" fill="#a3141f" stroke="#5a3826" stroke-width="1.2"/>
+          <path d="M-30 -153 Q-6 -120 30 -74" fill="none" stroke="#d4a84b" stroke-width="1.6"/>
+          <path id="gArmLo" fill="none" stroke="#5a3826" stroke-width="15" stroke-linecap="round"/><path id="gArmL" fill="none" stroke="#f1dcae" stroke-width="12" stroke-linecap="round"/>
+          <path id="gArmRo" fill="none" stroke="#5a3826" stroke-width="15" stroke-linecap="round"/><path id="gArmR" fill="none" stroke="#f1dcae" stroke-width="12" stroke-linecap="round"/>
+          <circle id="gHandL" r="7" fill="url(#skinG)" stroke="#5a3826" stroke-width="1.3"/>
+          <circle id="gHandR" r="7" fill="url(#skinG)" stroke="#5a3826" stroke-width="1.3"/>
+          <rect x="-8" y="-168" width="16" height="18" rx="5" fill="#e2a07a"/>
+          <g id="gHead">
+            <circle cx="-45" cy="-198" r="8" fill="#efb48c" stroke="#5a3826" stroke-width="1.3"/>
+            <circle cx="45" cy="-198" r="8" fill="#efb48c" stroke="#5a3826" stroke-width="1.3"/>
+            <circle cx="0" cy="-200" r="46" fill="url(#skinG)" stroke="#5a3826" stroke-width="1.6"/>
+            <path d="M-46 -204 Q-48 -250 0 -252 Q48 -250 46 -204 Q40 -228 20 -230 Q0 -220 -22 -230 Q-40 -228 -46 -204Z" fill="#2b1a14"/>
+            <g id="gEyes">
+              <ellipse cx="-15" cy="-195" rx="4.2" ry="5.2" fill="#2b1a14"/><ellipse cx="15" cy="-195" rx="4.2" ry="5.2" fill="#2b1a14"/>
+              <circle cx="-13.6" cy="-197.4" r="1.5" fill="#fff"/><circle cx="16.4" cy="-197.4" r="1.5" fill="#fff"/>
+            </g>
+            <path d="M-23 -207 Q-15 -212 -8 -207 M8 -207 Q15 -212 23 -207" fill="none" stroke="#2b1a14" stroke-width="2" stroke-linecap="round"/>
+            <path d="M-8 -179 Q0 -172 8 -179" fill="none" stroke="#7a3322" stroke-width="2" stroke-linecap="round"/>
+            <g id="gBlush" opacity=".35"><ellipse cx="-27" cy="-184" rx="7.5" ry="4" fill="#f07a7a"/><ellipse cx="27" cy="-184" rx="7.5" ry="4" fill="#f07a7a"/></g>
+            <circle cx="0" cy="-214" r="2.6" fill="#c8162c"/>
+            <g id="topor">
+              <!-- side tassels -->
+              <g stroke="#c99434" stroke-width="1.2" fill="none"><path d="M-40 -240 Q-46 -228 -45 -214"/><path d="M40 -240 Q46 -228 45 -214"/></g>
+              <g fill="#fffdf6" stroke="#b9a47a" stroke-width="1"><circle cx="-45" cy="-209" r="6.5"/><circle cx="45" cy="-209" r="6.5"/></g>
+              <!-- top dome with finial -->
+              <path d="M-20 -286 Q-22 -312 0 -318 Q22 -312 20 -286Z" fill="#fffdf6" stroke="#5a3826" stroke-width="1.5"/>
+              <path d="M-15 -300 Q0 -306 15 -300 M-18 -292 Q0 -298 18 -292" fill="none" stroke="#c99434" stroke-width="1.2"/>
+              <circle cx="0" cy="-322" r="5" fill="#fffdf6" stroke="#5a3826" stroke-width="1.3"/><circle cx="0" cy="-322" r="1.8" fill="#c99434"/>
+              <!-- fan of rounded petal panels -->
+              <g fill="#fffdf6" stroke="#5a3826" stroke-width="1.4">
+                <path d="M-40 -250 Q-50 -272 -36 -284 Q-24 -290 -20 -276 L-24 -252Z"/>
+                <path d="M40 -250 Q50 -272 36 -284 Q24 -290 20 -276 L24 -252Z"/>
+                <path d="M-26 -254 Q-32 -284 -16 -292 Q-4 -296 -4 -280 L-6 -256Z"/>
+                <path d="M26 -254 Q32 -284 16 -292 Q4 -296 4 -280 L6 -256Z"/>
+                <path d="M-12 -256 Q-14 -290 0 -296 Q14 -290 12 -256Z"/>
+              </g>
+              <g fill="none" stroke="#c99434" stroke-width="1"><path d="M-36 -256 Q-42 -272 -32 -279"/><path d="M36 -256 Q42 -272 32 -279"/><path d="M-20 -258 Q-24 -280 -13 -286"/><path d="M20 -258 Q24 -280 13 -286"/><path d="M-6 -260 Q-8 -284 0 -289 Q8 -284 6 -260"/></g>
+              <g fill="#c99434"><circle cx="-30" cy="-268" r="2.4"/><circle cx="30" cy="-268" r="2.4"/><circle cx="-15" cy="-275" r="2.6"/><circle cx="15" cy="-275" r="2.6"/></g>
+              <circle cx="0" cy="-276" r="4.2" fill="#c8162c" stroke="#c99434" stroke-width="1.2"/>
+              <!-- base band -->
+              <path d="M-42 -234 Q0 -246 42 -234 L42 -252 Q0 -264 -42 -252Z" fill="#fffdf6" stroke="#5a3826" stroke-width="1.6"/>
+              <path d="M-42 -238 Q0 -250 42 -238" fill="none" stroke="#c99434" stroke-width="1.6"/>
+              <path d="M-42 -249 Q0 -261 42 -249" fill="none" stroke="#c99434" stroke-width="1.2"/>
+              <g fill="#fffdf6" stroke="#c99434" stroke-width="1.2"><circle cx="-26" cy="-246" r="3.6"/><circle cx="-9" cy="-249" r="3.6"/><circle cx="9" cy="-249" r="3.6"/><circle cx="26" cy="-246" r="3.6"/></g>
+              <g fill="#c8162c"><circle cx="-26" cy="-246" r="1.3"/><circle cx="-9" cy="-249" r="1.3"/><circle cx="9" cy="-249" r="1.3"/><circle cx="26" cy="-246" r="1.3"/></g>
+            </g>
+          </g>
+        </g>
+
+        <g id="bride" transform="translate(480 640)">
+          <ellipse cx="0" cy="2" rx="46" ry="8" fill="rgba(0,0,0,.3)"/>
+          <path d="M54 -186 Q60 -120 48 -40 L36 -40 Q44 -120 40 -170Z" fill="#9e0f1b" stroke="#5a3826" stroke-width="1.2"/>
+          <path d="M-30 -112 Q-44 -50 -50 -6 Q0 3 50 -6 Q44 -50 30 -112Z" fill="url(#sareeG)" stroke="#5a3826" stroke-width="1.6"/>
+          <path d="M-50 -6 Q0 3 50 -6 L48 -19 Q0 -10 -48 -19Z" fill="#d4a84b" stroke="#5a3826" stroke-width="1"/>
+          <path d="M-4 -108 Q-8 -60 -14 -10 M6 -108 Q8 -60 10 -10 M16 -106 Q22 -60 28 -12" fill="none" stroke="#f0c560" stroke-width="1" opacity=".7"/>
+          <g fill="#f0c560"><circle cx="-30" cy="-60" r="1.6"/><circle cx="-22" cy="-34" r="1.6"/><circle cx="-36" cy="-28" r="1.6"/><circle cx="26" cy="-70" r="1.6"/><circle cx="36" cy="-40" r="1.6"/><circle cx="20" cy="-30" r="1.6"/></g>
+          <path d="M-30 -150 Q0 -158 30 -150 L32 -108 Q0 -102 -32 -108Z" fill="#a3141f" stroke="#5a3826" stroke-width="1.6"/>
+          <path d="M28 -152 Q-8 -128 -34 -80 L-24 -72 Q0 -118 36 -140Z" fill="#c8162c" stroke="#5a3826" stroke-width="1.2"/>
+          <path d="M28 -152 Q-8 -128 -34 -80" fill="none" stroke="#d4a84b" stroke-width="2.4"/>
+          <path d="M-15 -152 Q0 -132 15 -152" fill="none" stroke="#d4a84b" stroke-width="3"/><circle cx="0" cy="-137" r="4" fill="#d4a84b" stroke="#8a5a12" stroke-width="1"/>
+          <rect x="-7" y="-160" width="14" height="14" rx="5" fill="#e2a07a"/>
+          <g id="bHead">
+            <path d="M-54 -186 Q-58 -262 0 -266 Q58 -262 54 -186 Q50 -152 34 -142 L-34 -142 Q-50 -152 -54 -186Z" fill="#b3121f" stroke="#5a3826" stroke-width="1.4"/>
+            <path d="M-54 -186 Q-58 -262 0 -266 Q58 -262 54 -186" fill="none" stroke="#d4a84b" stroke-width="2.6"/>
+            <circle cx="0" cy="-196" r="44" fill="url(#skinG)" stroke="#5a3826" stroke-width="1.6"/>
+            <path d="M-44 -200 Q-44 -244 0 -246 Q44 -244 44 -200 Q36 -224 0 -228 Q-36 -224 -44 -200Z" fill="#1e120e"/>
+            <path id="sindoor" d="M0 -245 L0 -229" stroke="#e0102a" stroke-width="3.2" stroke-linecap="round" opacity="0"/>
+            <circle cx="-41" cy="-180" r="4" fill="#d4a84b"/><path d="M-44 -176 L-41 -166 L-38 -176Z" fill="#d4a84b"/>
+            <circle cx="41" cy="-180" r="4" fill="#d4a84b"/><path d="M38 -176 L41 -166 L44 -176Z" fill="#d4a84b"/>
+            <g id="bEyes">
+              <path d="M-20 -194 Q-14 -199 -8 -194" fill="none" stroke="#1e120e" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M8 -194 Q14 -199 20 -194" fill="none" stroke="#1e120e" stroke-width="2.4" stroke-linecap="round"/>
+              <g id="bEyesOpen" opacity="0"><ellipse cx="-14" cy="-193" rx="4" ry="5" fill="#1e120e"/><ellipse cx="14" cy="-193" rx="4" ry="5" fill="#1e120e"/><circle cx="-12.6" cy="-195.4" r="1.5" fill="#fff"/><circle cx="15.4" cy="-195.4" r="1.5" fill="#fff"/></g>
+            </g>
+            <g fill="#fff"><circle cx="-24" cy="-206" r="1.4"/><circle cx="-19" cy="-210" r="1.4"/><circle cx="-13" cy="-212" r="1.4"/><circle cx="-7" cy="-211" r="1.2"/><circle cx="24" cy="-206" r="1.4"/><circle cx="19" cy="-210" r="1.4"/><circle cx="13" cy="-212" r="1.4"/><circle cx="7" cy="-211" r="1.2"/></g>
+            <g fill="#c8162c"><circle cx="-21" cy="-214" r="1"/><circle cx="-10" cy="-216" r="1"/><circle cx="21" cy="-214" r="1"/><circle cx="10" cy="-216" r="1"/></g>
+            <circle cx="0" cy="-214" r="4" fill="#c8162c"/>
+            <path d="M-6 -177 Q0 -172 6 -177" fill="none" stroke="#9a2a2a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="8" cy="-183" r="7" fill="none" stroke="#d4a84b" stroke-width="1.6"/>
+            <path d="M14 -186 Q30 -186 38 -178" fill="none" stroke="#d4a84b" stroke-width=".8" stroke-dasharray="1.5 1.5"/>
+            <g id="bBlush" opacity=".35"><ellipse cx="-25" cy="-182" rx="7.5" ry="4" fill="#f07a7a"/><ellipse cx="25" cy="-182" rx="7.5" ry="4" fill="#f07a7a"/></g>
+            <path d="M-34 -238 Q0 -262 34 -238 L30 -262 L22 -250 L14 -274 L6 -255 L0 -284 L-6 -255 L-14 -274 L-22 -250 L-30 -262Z" fill="#fffdf6" stroke="#5a3826" stroke-width="1.4"/>
+            <g fill="#d4a84b"><circle cx="0" cy="-262" r="2.4"/><circle cx="-14" cy="-256" r="1.6"/><circle cx="14" cy="-256" r="1.6"/><circle cx="-24" cy="-248" r="1.4"/><circle cx="24" cy="-248" r="1.4"/></g>
+          </g>
+          <path id="bArmLo" fill="none" stroke="#5a3826" stroke-width="13" stroke-linecap="round"/><path id="bArmL" fill="none" stroke="#efb48c" stroke-width="10" stroke-linecap="round"/>
+          <path id="bArmRo" fill="none" stroke="#5a3826" stroke-width="13" stroke-linecap="round"/><path id="bArmR" fill="none" stroke="#efb48c" stroke-width="10" stroke-linecap="round"/>
+          <g id="bBangleL"><ellipse rx="6.5" ry="3.2" fill="#fffdf6" stroke="#5a3826" stroke-width=".8"/><ellipse cy="4" rx="6.5" ry="3.2" fill="#d0101f" stroke="#5a3826" stroke-width=".8"/></g>
+          <g id="bBangleR"><ellipse rx="6.5" ry="3.2" fill="#fffdf6" stroke="#5a3826" stroke-width=".8"/><ellipse cy="4" rx="6.5" ry="3.2" fill="#d0101f" stroke="#5a3826" stroke-width=".8"/></g>
+          <circle id="bHandL" r="6.2" fill="url(#skinG)" stroke="#5a3826" stroke-width="1.2"/>
+          <circle id="bHandR" r="6.2" fill="url(#skinG)" stroke="#5a3826" stroke-width="1.2"/>
+          <g id="leaves">
+            <g transform="translate(-13 -196) rotate(-12)"><path d="M0 22 C-20 8 -22 -12 -10 -18 C-4 -21 0 -16 0 -12 C0 -16 4 -21 10 -18 C22 -12 20 8 0 22Z" fill="#3e8a34" stroke="#24561d" stroke-width="1.2"/><path d="M0 20 L0 -10" stroke="#8fd27a" stroke-width="1"/></g>
+            <g transform="translate(13 -196) rotate(12)"><path d="M0 22 C-20 8 -22 -12 -10 -18 C-4 -21 0 -16 0 -12 C0 -16 4 -21 10 -18 C22 -12 20 8 0 22Z" fill="#4a9a3c" stroke="#24561d" stroke-width="1.2"/><path d="M0 20 L0 -10" stroke="#8fd27a" stroke-width="1"/></g>
+          </g>
+        </g>
+
+        <!-- garlands (float between the couple during Mala Badal) -->
+        <g id="garG" opacity="0"></g>
+        <g id="garB" opacity="0"></g>
+
+        <!-- sparkles for Shubho Drishti, hearts for the final pose -->
+        <g id="sparkles" fill="#fff3c4"></g>
+        <g id="hearts" fill="#e0303a" stroke="#fff" stroke-width=".8"></g>
+      </svg>
     </div>
   </section>
 
@@ -927,6 +1141,126 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
   // re-observe after replay
   $('#replay').addEventListener('click', () => document.querySelectorAll('.reveal').forEach(el => { io.unobserve(el); io.observe(el); }));
 
+  /* ---------- Couple story: scroll drives the scene ----------
+     walk in → Shubho Drishti (leaves lowered) → Mala Badal (garlands float across) → sindoor & final pose */
+  const SV = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(SV, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+  const storyEl = $('#story');
+  const G = id => document.getElementById(id);
+  (function buildStory(){
+    const stars = G('stars');
+    for(let i=0;i<34;i++) mk('circle', {cx:(Math.random()*400).toFixed(1), cy:(10+Math.random()*300).toFixed(1), r:(.5+Math.random()*1.2).toFixed(2), fill:'#fff3d6', class:'star',
+      style:`--tw:${(2+Math.random()*3).toFixed(1)}s;--td:${(-Math.random()*4).toFixed(1)}s`}, stars);
+    const ad = G('alpanaDots');
+    for(let i=0;i<28;i++){ const a = i/28*Math.PI*2; mk('circle', {cx:(200+Math.cos(a)*140).toFixed(1), cy:(652+Math.sin(a)*24.5).toFixed(1), r:1.8}, ad); }
+    // marigold swags hanging from the canopy, with little lights
+    const sw = G('swags');
+    [[30,346,140,326],[140,326,260,326],[260,326,370,346]].forEach(([x1,y1,x2,y2]) => {
+      for(let k=0;k<=16;k++){
+        const t = k/16, x = x1+(x2-x1)*t, y = y1+(y2-y1)*t + Math.sin(Math.PI*t)*34;
+        mk('circle', {cx:x.toFixed(1), cy:y.toFixed(1), r:4.2, fill: k%2 ? '#ffc81a' : '#ff9a10', stroke:'#b35a00', 'stroke-width':.6}, sw);
+        if(k%4===2) mk('circle', {cx:x.toFixed(1), cy:(y+9).toFixed(1), r:1.6, fill:'#fff2c0', class:'glowdot', style:`--td:${(-Math.random()*2).toFixed(1)}s`}, sw);
+      }
+    });
+    // garlands: marigold beads in a U with a rose at the bottom
+    ['garG','garB'].forEach(id => {
+      const g = G(id);
+      for(let k=0;k<=16;k++){ const t = k/16, x = -24*Math.cos(Math.PI*t), y = 36*Math.sin(Math.PI*t);
+        mk('circle', {cx:x.toFixed(1), cy:y.toFixed(1), r:4.4, fill: k%2 ? '#ffc81a' : '#ff8a00', stroke:'#a54d00', 'stroke-width':.6}, g); }
+      mk('circle', {cx:0, cy:41, r:6.5, fill:'#c8162c', stroke:'#6d0f1b', 'stroke-width':1}, g);
+      mk('circle', {cx:-7, cy:38, r:3, fill:'#fffdf6'}, g); mk('circle', {cx:7, cy:38, r:3, fill:'#fffdf6'}, g);
+    });
+    const sp = G('sparkles');
+    for(let i=0;i<7;i++){ const a = i/7*Math.PI*2;
+      mk('path', {d:'M0 -6 L1.5 -1.5 L6 0 L1.5 1.5 L0 6 L-1.5 1.5 L-6 0 L-1.5 -1.5Z', class:'sparkle',
+        transform:`translate(${(200+Math.cos(a)*52).toFixed(1)} ${(450+Math.sin(a)*40).toFixed(1)})`, style:`--sd:${(i*.2).toFixed(1)}s`}, sp); }
+    const hs = G('hearts');
+    for(let i=0;i<6;i++) mk('path', {d:'M0 5 C-7 -1 -11 -8 -6 -12 C-3 -14 0 -11 0 -9 C0 -11 3 -14 6 -12 C11 -8 7 -1 0 5Z', class:'heart',
+      transform:`translate(${(186+i*6).toFixed(0)} 420)`, style:`--hd:${(i*.5).toFixed(1)}s;--hx:${((i-2.5)*14).toFixed(0)}px`}, hs);
+  })();
+
+  const seg = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const SR = ['gArmL','gArmLo','gArmR','gArmRo','gHandL','gHandR','gFootL','gFootR','gEyes','gHead','gBlush',
+              'bArmL','bArmLo','bArmR','bArmRo','bHandL','bHandR','bBangleL','bBangleR','bEyes','bEyesOpen','bHead','bBlush',
+              'leaves','sindoor','garG','garB','groom','bride','cloudA','cloudB'].reduce((o, id) => (o[id] = G(id), o), {});
+  const caps = [...document.querySelectorAll('.story-cap [data-cap]')];
+  function arm(path, outline, hand, sx, sy, hx, hy, bend){
+    const d = `M${sx} ${sy} Q${((sx+hx)/2 + bend).toFixed(1)} ${((sy+hy)/2 + 8).toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)}`;
+    path.setAttribute('d', d); outline.setAttribute('d', d);
+    hand.setAttribute('cx', hx.toFixed(1)); hand.setAttribute('cy', hy.toFixed(1));
+  }
+  let lastCap = -1;
+  function storyUpdate(){
+    const r = storyEl.getBoundingClientRect(), vh = innerHeight;
+    if(r.bottom < -50 || r.top > vh + 50) return;
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+    // 1. walking in
+    const w1 = ease(seg(p, .03, .4)), w2 = ease(seg(p, .4, .5));
+    const gx = lerp(lerp(-80, 140, w1), 150, w2), bx = lerp(lerp(480, 260, w1), 250, w2);
+    const walking = w1 > 0 && w1 < 1, ph = (gx + 80) * .09;
+    const lean = ease(seg(p, .84, .94));
+    const gBob = walking ? -Math.abs(Math.sin(ph)) * 7 : 0, bBob = walking ? -Math.abs(Math.sin(ph + 1.2)) * 5 : 0;
+    const tilt = walking ? Math.sin(ph) * 2.5 : 0;
+    SR.groom.setAttribute('transform', `translate(${gx.toFixed(1)} ${(640 + gBob).toFixed(1)}) rotate(${(tilt + lean*2).toFixed(2)})`);
+    SR.bride.setAttribute('transform', `translate(${bx.toFixed(1)} ${(640 + bBob).toFixed(1)}) rotate(${(-tilt*.7 - lean*2).toFixed(2)})`);
+    SR.gFootL.setAttribute('transform', `translate(0 ${walking ? (-Math.max(0, Math.sin(ph)) * 6).toFixed(1) : 0})`);
+    SR.gFootR.setAttribute('transform', `translate(0 ${walking ? (-Math.max(0, -Math.sin(ph)) * 6).toFixed(1) : 0})`);
+    // 2. they notice each other
+    const look = ease(seg(p, .36, .46));
+    SR.gEyes.setAttribute('transform', `translate(${(look*3).toFixed(2)} 0)`);
+    SR.gHead.setAttribute('transform', `rotate(${(look*4 + lean*4).toFixed(2)} 0 -200)`);
+    SR.bHead.setAttribute('transform', `rotate(${(-look*3 - lean*4).toFixed(2)} 0 -196)`);
+    // 3. Shubho Drishti: the betel leaves come down, her eyes open
+    const sd = ease(seg(p, .5, .6)), drop = ease(seg(p, .6, .66));
+    SR.leaves.setAttribute('transform', `translate(0 ${(sd*62 + drop*30).toFixed(1)})`);
+    SR.leaves.setAttribute('opacity', (1 - drop).toFixed(2));
+    SR.bEyesOpen.setAttribute('opacity', seg(p, .55, .6).toFixed(2));
+    SR.bEyes.querySelectorAll('path').forEach(e => e.setAttribute('opacity', (1 - seg(p, .55, .6)).toFixed(2)));
+    SR.bEyes.setAttribute('transform', `translate(${(-look*2.5).toFixed(2)} 0)`);
+    SR.gBlush.setAttribute('opacity', (.35 + sd*.35).toFixed(2));
+    SR.bBlush.setAttribute('opacity', (.35 + sd*.45).toFixed(2));
+    storyEl.classList.toggle('drishti', p > .55 && p < .66);
+    // 4. Mala Badal: both lift their garlands and place them on each other at the same moment
+    const gIn = seg(p, .62, .67), m = ease(seg(p, .67, .81)), rel = ease(seg(p, .81, .86));
+    const lift = Math.sin(Math.PI*m) * 90;
+    const g0 = [gx, 640-104], g1 = [bx, 640-150], b0 = [bx, 640-100], b1 = [gx, 640-158];
+    const gp = [lerp(g0[0], g1[0], m), lerp(g0[1], g1[1], m) - lift];
+    const bp = [lerp(b0[0], b1[0], m), lerp(b0[1], b1[1], m) - lift*1.1];
+    SR.garG.setAttribute('transform', `translate(${gp[0].toFixed(1)} ${gp[1].toFixed(1)})`); SR.garG.setAttribute('opacity', gIn.toFixed(2));
+    SR.garB.setAttribute('transform', `translate(${bp[0].toFixed(1)} ${bp[1].toFixed(1)})`); SR.garB.setAttribute('opacity', gIn.toFixed(2));
+    // hands: hold the garland ends the whole way, let go once it rests on the neck, then join hands
+    const hold = () => gIn * (1 - rel);
+    const join = ease(seg(p, .86, .95));
+    const mid = [(gx + bx)/2, 640 - 98];
+    const gRest = [[-44,-92],[44,-92]], gHold = [[gp[0]-24-gx, gp[1]-640],[gp[0]+24-gx, gp[1]-640]];
+    const gF = hold();
+    const gL = [lerp(gRest[0][0], gHold[0][0], gF), lerp(gRest[0][1], gHold[0][1], gF)];
+    let gR = [lerp(gRest[1][0], gHold[1][0], gF), lerp(gRest[1][1], gHold[1][1], gF)];
+    gR = [lerp(gR[0], mid[0]-gx, join), lerp(gR[1], mid[1]-640, join)];
+    arm(SR.gArmL, SR.gArmLo, SR.gHandL, -34, -146, gL[0], gL[1], -8);
+    arm(SR.gArmR, SR.gArmRo, SR.gHandR, 34, -146, gR[0], gR[1], 8);
+    const bUp = [[-11,-190],[11,-190]], bChest = [[-12,-128],[12,-128]], bFold = [[-10,-112],[10,-112]];
+    let bL = [lerp(bUp[0][0], bChest[0][0], sd), lerp(bUp[0][1], bChest[0][1], sd)];
+    let bR = [lerp(bUp[1][0], bChest[1][0], sd), lerp(bUp[1][1], bChest[1][1], sd)];
+    bL = [lerp(bL[0], bFold[0][0], drop), lerp(bL[1], bFold[0][1], drop)]; bR = [lerp(bR[0], bFold[1][0], drop), lerp(bR[1], bFold[1][1], drop)];
+    const bF = hold(), bHoldL = [bp[0]-24-bx, bp[1]-640], bHoldR = [bp[0]+24-bx, bp[1]-640];
+    bL = [lerp(bL[0], bHoldL[0], bF), lerp(bL[1], bHoldL[1], bF)]; bR = [lerp(bR[0], bHoldR[0], bF), lerp(bR[1], bHoldR[1], bF)];
+    bL = [lerp(bL[0], mid[0]-bx, join), lerp(bL[1], mid[1]-640, join)];
+    arm(SR.bArmL, SR.bArmLo, SR.bHandL, -28, -146, bL[0], bL[1], -10);
+    arm(SR.bArmR, SR.bArmRo, SR.bHandR, 28, -146, bR[0], bR[1], 10);
+    const bangle = (el, sx, sy, h) => el.setAttribute('transform', `translate(${lerp(sx, h[0], .8).toFixed(1)} ${lerp(sy, h[1], .8).toFixed(1)})`);
+    bangle(SR.bBangleL, -28, -146, bL); bangle(SR.bBangleR, 28, -146, bR);
+    // 5. sindoor, hearts, final caption
+    SR.sindoor.setAttribute('opacity', seg(p, .88, .93).toFixed(2));
+    storyEl.classList.toggle('pose', p > .9);
+    SR.cloudA.setAttribute('transform', `translate(${(p*60).toFixed(1)} 0)`);
+    SR.cloudB.setAttribute('transform', `translate(${(-p*40).toFixed(1)} 0)`);
+    const cap = p < .46 ? 0 : p < .62 ? 1 : p < .84 ? 2 : 3;
+    if(cap !== lastCap){ caps.forEach((c, i) => c.classList.toggle('on', i === cap)); lastCap = cap; }
+  }
+
   /* ---------- Scroll-linked motion ---------- */
   const bar = $('#progress i'), heroInner = $('#heroInner'), toran = $('.toran'),
         heroM = $('.hero-mandala'), ringEl = $('#ring'), dateSec = $('#date'),
@@ -950,6 +1284,7 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
     const line = vh*.68;
     tlFill.style.transform = `scaleY(${clamp((line - tr.top)/tr.height, 0, 1)})`;
     items.forEach(it => it.classList.toggle('lit', it.getBoundingClientRect().top + 14 < line));
+    storyUpdate();
   }
   addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   onScroll();
