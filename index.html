@@ -10,7 +10,7 @@
 <meta property="og:description" content="Sunday, 14 February 2027 · 7 PM onwards · Hotel Aroma Residency, Tinsukia — tap to open the invitation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Playfair+Display:ital,wght@1,500;1,600&family=Tiro+Bangla&display=swap" rel="stylesheet">
 <style>
 :root{
   --deep:#2a0509; --maroon:#4a0912; --wine:#6d0f1b; --red:#a3141f; --vermilion:#c8202b;
@@ -408,6 +408,14 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
 #story.drishti .sparkle{animation:spark 1.6s ease-out infinite;animation-delay:var(--sd,0s)}
 @keyframes spark{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:1}100%{opacity:0;transform:scale(1.2) rotate(90deg)}}
 
+/* names & guest name: clear, elegant italic serif for readability */
+.guest-name,.guest-line,.names,.person h3,.close-names,.story-cap .t1.nm{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:.01em}
+.guest-name{font-size:36px}.guest-name.md{font-size:30px}.guest-name.sm{font-size:25px}
+.guest-line{font-size:26px}
+.names{font-size:44px}
+.person h3{font-size:30px}
+.close-names{font-size:42px}
+.story-cap .t1.nm{font-size:32px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 @media (prefers-reduced-motion:reduce){
@@ -545,36 +553,6 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
     <div class="scroll-cue"><span>SCROLL</span><i></i></div>
   </section>
 
-  <section class="sec light" id="invite">
-    <p class="guest-line reveal" id="guestLine" hidden></p>
-    <div class="eyebrow reveal">WITH BLESSINGS</div>
-    <h2 class="title gold-deep reveal" style="--d:.1s">You are invited</h2>
-    <div class="divider reveal" style="--d:.2s"><i></i></div>
-    <p class="invite-bn bn reveal" style="--d:.25s">আপনার সপরিবারে উপস্থিতি<br>একান্ত কাম্য</p>
-    <p class="lead reveal" style="--d:.35s">With the blessings of our elders and the grace of the Almighty, we joyfully invite you and your family to share in the happiness of our union.</p>
-
-    <div class="couple">
-      <div class="person reveal from-l">
-        <div class="mono"><span class="gold-text">S</span></div>
-        <h3>Sumit</h3>
-        <p>THE GROOM</p>
-      </div>
-      <div class="knot reveal zoom" style="--d:.3s">
-        <svg viewBox="0 0 56 80" fill="none" stroke="url(#gGoldDeep)" stroke-width="2.2" stroke-linecap="round">
-          <path d="M8 6 C8 30 48 30 48 46 C48 62 28 64 28 52 C28 40 48 40 48 74"/>
-          <path d="M48 6 C48 30 8 30 8 46 C8 62 28 64 28 52 C28 40 8 40 8 74"/>
-          <circle cx="28" cy="52" r="3.4" fill="#a3141f" stroke="none"/>
-        </svg>
-        <p class="bn">গাঁটছড়া</p>
-      </div>
-      <div class="person reveal from-r">
-        <div class="mono"><span class="gold-text">A</span></div>
-        <h3>Arpita</h3>
-        <p>THE BRIDE</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= COUPLE STORY: scroll moves the couple ================= -->
   <section id="story" aria-label="Sumit and Arpita come together">
     <div class="story-stage">
@@ -582,7 +560,7 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
         <div data-cap="0"><div class="t1 gold-text">Two Hearts</div><div class="t2 bn">দুটি হৃদয়, একটি পথ</div></div>
         <div data-cap="1"><div class="t1 bn gold-text">শুভদৃষ্টি</div><div class="t2">the first auspicious glance</div></div>
         <div data-cap="2"><div class="t1 bn gold-text">মালাবদল</div><div class="t2">garlands for a lifetime</div></div>
-        <div data-cap="3"><div class="t1 gold-text">Sumit &amp; Arpita</div><div class="t3">14 · 02 · 2027</div></div>
+        <div data-cap="3"><div class="t1 gold-text nm">Sumit &amp; Arpita</div><div class="t3">14 · 02 · 2027</div></div>
       </div>
 
       <svg viewBox="0 0 400 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -763,6 +741,37 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
       </svg>
     </div>
   </section>
+
+  <section class="sec light" id="invite">
+    <p class="guest-line reveal" id="guestLine" hidden></p>
+    <div class="eyebrow reveal">WITH BLESSINGS</div>
+    <h2 class="title gold-deep reveal" style="--d:.1s">You are invited</h2>
+    <div class="divider reveal" style="--d:.2s"><i></i></div>
+    <p class="invite-bn bn reveal" style="--d:.25s">আপনার সপরিবারে উপস্থিতি<br>একান্ত কাম্য</p>
+    <p class="lead reveal" style="--d:.35s">With the blessings of our elders and the grace of the Almighty, we joyfully invite you and your family to share in the happiness of our union.</p>
+
+    <div class="couple">
+      <div class="person reveal from-l">
+        <div class="mono"><span class="gold-text">S</span></div>
+        <h3>Sumit</h3>
+        <p>THE GROOM</p>
+      </div>
+      <div class="knot reveal zoom" style="--d:.3s">
+        <svg viewBox="0 0 56 80" fill="none" stroke="url(#gGoldDeep)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M8 6 C8 30 48 30 48 46 C48 62 28 64 28 52 C28 40 48 40 48 74"/>
+          <path d="M48 6 C48 30 8 30 8 46 C8 62 28 64 28 52 C28 40 8 40 8 74"/>
+          <circle cx="28" cy="52" r="3.4" fill="#a3141f" stroke="none"/>
+        </svg>
+        <p class="bn">গাঁটছড়া</p>
+      </div>
+      <div class="person reveal from-r">
+        <div class="mono"><span class="gold-text">A</span></div>
+        <h3>Arpita</h3>
+        <p>THE BRIDE</p>
+      </div>
+    </div>
+  </section>
+
 
   <section class="sec dark" id="date">
     <div class="eyebrow reveal">SAVE THE DATE</div>
