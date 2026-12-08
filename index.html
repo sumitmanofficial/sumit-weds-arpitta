@@ -173,6 +173,22 @@ body.locked{overflow:hidden;height:100svh;touch-action:none}
 .intro-bottom .tap{font-family:Cinzel,serif;font-size:11px;letter-spacing:.5em;color:var(--gold-hi);animation:blink 2.4s ease-in-out infinite;padding-left:.5em}
 .intro-bottom .date{font-size:19px;font-style:italic;color:#f4dcae;margin-top:10px;letter-spacing:.06em}
 @keyframes blink{50%{opacity:.35}}
+.guest .dear{font-size:10px;letter-spacing:.5em;color:var(--gold);margin-top:14px;padding-left:.5em}
+.guest-name{display:block;font-size:46px;line-height:1.15;margin-top:4px;padding:0 18px;overflow-wrap:anywhere}
+.guest-name.md{font-size:38px}.guest-name.sm{font-size:31px}
+#intro.has-guest .intro-top{top:6%}
+#intro.has-guest .couple-name{font-size:30px;margin-top:12px}
+#intro.has-guest .intro-top > .cinzel{margin-top:4px}
+.guest-line{font-family:"Pinyon Script",cursive;font-size:34px;color:var(--wine);line-height:1.2;margin-bottom:14px;overflow-wrap:anywhere}
+#autoBtn{position:fixed;z-index:45;bottom:calc(18px + env(safe-area-inset-bottom));right:max(16px,calc(50% - 240px + 16px));
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(212,168,75,.6);cursor:pointer;display:grid;place-items:center;
+  color:var(--gold-hi);background:rgba(42,5,9,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 8px 22px rgba(0,0,0,.4);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;
+  transition:opacity .6s ease,transform .6s var(--ease-out)}
+#autoBtn.show{opacity:1;transform:none;pointer-events:auto}
+#autoBtn svg{width:18px;height:18px}
+#autoBtn .play{display:none}
+#autoBtn.paused .play{display:block}#autoBtn.paused .pause{display:none}
 #intro.s1 .intro-top{opacity:0;transform:translateY(-24px)}
 #intro.s1 .intro-bottom{opacity:0;transform:translateY(24px)}
 
@@ -378,6 +394,10 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
 </svg>
 
 <div id="progress"><i></i></div>
+<button id="autoBtn" aria-label="Pause or play auto-scroll">
+  <svg class="pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+  <svg class="play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+</button>
 <canvas id="fx"></canvas>
 
 <!-- ================= INTRO / DOORS ================= -->
@@ -405,7 +425,11 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
 
   <div class="intro-text intro-top">
     <div class="bn">॥ শুভ বিবাহ ॥</div>
-    <span class="script gold-text">Sumit &amp; Arpitta</span>
+    <div class="guest" id="guest" hidden>
+      <div class="cinzel dear">DEAR</div>
+      <span class="script gold-text guest-name" id="guestName"></span>
+    </div>
+    <span class="script gold-text couple-name">Sumit &amp; Arpitta</span>
     <div class="cinzel">INVITE YOU</div>
   </div>
 
@@ -458,6 +482,7 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
   </section>
 
   <section class="sec light" id="invite">
+    <p class="guest-line reveal" id="guestLine" hidden></p>
     <div class="eyebrow reveal">WITH BLESSINGS</div>
     <h2 class="title gold-deep reveal" style="--d:.1s">You are invited</h2>
     <div class="divider reveal" style="--d:.2s"><i></i></div>
@@ -574,6 +599,8 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
 (() => {
   const $ = s => document.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
 
   /* ---------- Mandala generator ---------- */
   let mid = 0;
@@ -600,6 +627,29 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
     return s;
   }
   document.querySelectorAll('[data-mandala]').forEach(el => el.innerHTML = mandala());
+
+  /* ---------- Guest name from the link ----------
+     Works with: ?Rahul_Das  ?to=Rahul Das  ?name=...  ?guest=...  #Rahul_Das */
+  function guestFromUrl(){
+    const q = new URLSearchParams(location.search);
+    let n = q.get('to') || q.get('name') || q.get('guest');
+    if(!n){
+      const raw = location.search.slice(1) || location.hash.slice(1);
+      if(raw && !raw.includes('=')){ try{ n = decodeURIComponent(raw.replace(/\+/g,' ')); }catch(e){ n = raw; } }
+    }
+    if(!n) return '';
+    return n.replace(/[_+]/g,' ').replace(/\s+/g,' ').trim().slice(0,40);
+  }
+  const guest = guestFromUrl();
+  if(guest){
+    const gn = $('#guestName');
+    gn.textContent = guest;
+    if(guest.length > 22) gn.classList.add('sm'); else if(guest.length > 14) gn.classList.add('md');
+    $('#guest').hidden = false;
+    $('#intro').classList.add('has-guest');
+    const gl = $('#guestLine'); gl.textContent = 'Dear ' + guest + ','; gl.hidden = false;
+    document.title = guest + ', you are invited · Sumit & Arpitta';
+  }
 
   /* ---------- Toran strings ---------- */
   const strings = $('#strings');
@@ -743,11 +793,46 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
       intro.classList.add('done'); document.body.classList.remove('locked');
       parts.forEach(p => { if(p.k==='dust') p.life = Math.max(p.life, p.max*.8); });
       onScroll();
+      autoTimer = setTimeout(autoStart, 2400);
     }, reduce ? 300 : 2900);
   }
+
+  /* ---------- Gentle auto-scroll after opening ---------- */
+  const autoBtn = $('#autoBtn');
+  const auto = { on:false, pos:0, last:0, raf:0 };
+  let autoTimer = 0;
+  const SPEED = 0.055; // px per ms (~55px a second)
+  function autoStart(){
+    if(reduce) { autoBtn.classList.add('show','paused'); return; }
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if(scrollY >= max - 2) window.scrollTo(0, 0);
+    auto.on = true; auto.pos = scrollY; auto.last = performance.now();
+    autoBtn.classList.add('show'); autoBtn.classList.remove('paused');
+    cancelAnimationFrame(auto.raf); auto.raf = requestAnimationFrame(autoStep);
+  }
+  function autoStop(){
+    clearTimeout(autoTimer);
+    auto.on = false; cancelAnimationFrame(auto.raf); autoBtn.classList.add('paused');
+  }
+  function autoStep(now){
+    if(!auto.on) return;
+    const dt = Math.min(now - auto.last, 50); auto.last = now;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if(Math.abs(scrollY - auto.pos) > 3) auto.pos = scrollY;
+    auto.pos = Math.min(max, auto.pos + dt*SPEED);
+    window.scrollTo(0, auto.pos);
+    if(auto.pos >= max - 1){ autoStop(); return; }
+    auto.raf = requestAnimationFrame(autoStep);
+  }
+  // any touch, wheel, click or key from the guest hands control back to them
+  ['touchstart','wheel','mousedown','keydown'].forEach(ev => addEventListener(ev, e => {
+    if((auto.on || autoTimer) && opened && !autoBtn.contains(e.target)) autoStop();
+  }, {passive:true}));
+  autoBtn.addEventListener('click', () => auto.on ? autoStop() : autoStart());
   $('.seal-wrap').addEventListener('click', open);
 
   $('#replay').addEventListener('click', () => {
+    autoStop(); autoBtn.classList.remove('show');
     window.scrollTo({top:0, behavior:'instant'});
     document.body.classList.add('locked');
     site.classList.remove('revealed');
