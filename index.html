@@ -793,7 +793,7 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
       intro.classList.add('done'); document.body.classList.remove('locked');
       parts.forEach(p => { if(p.k==='dust') p.life = Math.max(p.life, p.max*.8); });
       onScroll();
-      autoTimer = setTimeout(autoStart, 2400);
+      autoTimer = setTimeout(autoStart, 1600);
     }, reduce ? 300 : 2900);
   }
 
@@ -801,12 +801,13 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
   const autoBtn = $('#autoBtn');
   const auto = { on:false, pos:0, last:0, raf:0 };
   let autoTimer = 0;
-  const SPEED = 0.055; // px per ms (~55px a second)
+  const SPEED = 0.12;  // px per ms (~120px a second, the whole page in ~35s)
+  const RAMP = 900;    // ms to ease up to full speed so the start never jerks
   function autoStart(){
     if(reduce) { autoBtn.classList.add('show','paused'); return; }
     const max = document.documentElement.scrollHeight - innerHeight;
     if(scrollY >= max - 2) window.scrollTo(0, 0);
-    auto.on = true; auto.pos = scrollY; auto.last = performance.now();
+    auto.on = true; auto.pos = scrollY; auto.last = auto.start = performance.now();
     autoBtn.classList.add('show'); autoBtn.classList.remove('paused');
     cancelAnimationFrame(auto.raf); auto.raf = requestAnimationFrame(autoStep);
   }
@@ -816,10 +817,11 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
   }
   function autoStep(now){
     if(!auto.on) return;
-    const dt = Math.min(now - auto.last, 50); auto.last = now;
+    const dt = Math.max(0, Math.min(now - auto.last, 50)); auto.last = now;
+    const t = Math.min(1, (now - auto.start) / RAMP), ease = t * t * (3 - 2 * t);
     const max = document.documentElement.scrollHeight - innerHeight;
     if(Math.abs(scrollY - auto.pos) > 3) auto.pos = scrollY;
-    auto.pos = Math.min(max, auto.pos + dt*SPEED);
+    auto.pos = Math.min(max, auto.pos + dt*SPEED*ease);
     window.scrollTo(0, auto.pos);
     if(auto.pos >= max - 1){ autoStop(); return; }
     auto.raf = requestAnimationFrame(autoStep);
