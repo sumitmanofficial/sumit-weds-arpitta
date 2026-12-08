@@ -417,6 +417,12 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
 .person h3{font-size:30px}
 .close-names{font-size:42px}
 .story-cap .t1.nm{font-size:32px}
+/* keep the cover identical on every phone: no browser text inflation, names on one line, block scales to fit */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.intro-top .guest-name{white-space:nowrap}
+.intro-top .guest-name.wrap{white-space:normal}
+.intro-top{transform-origin:50% 0}
+@media (max-height:620px){.intro-top{top:6.5%}}.intro-bottom{transform-origin:50% 100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 @media (prefers-reduced-motion:reduce){
@@ -935,7 +941,25 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
   }
 
   /* ---------- Break the door seam around the cover text (ends meet the gold jewels) ---------- */
+  // Fit the cover text into the space above/below the mandala on any screen size or text-scaling setting.
+  function fitCover(){
+    const top = $('.intro-top'), bot = $('.intro-bottom'), gn = $('#guestName'), md = $('.door.l .mandala');
+    top.style.scale = ''; bot.style.scale = '';
+    if(guest){
+      gn.classList.remove('wrap'); gn.style.fontSize = '';
+      const avail = top.clientWidth - 48;
+      let fs = parseFloat(getComputedStyle(gn).fontSize);
+      while(gn.scrollWidth > avail && fs > 25){ fs -= 1; gn.style.fontSize = fs + 'px'; }
+      if(gn.scrollWidth > avail){ gn.classList.add('wrap'); gn.style.fontSize = '27px'; }   // very long names: two lines, still readable
+    }
+    const m = md.getBoundingClientRect(), ring = 0;   // the outer dotted ring touches the mandala box edge
+    const t = top.getBoundingClientRect(), roomT = (m.top + ring - 10) - t.top;
+    if(t.height > roomT) top.style.scale = Math.max(.4, roomT / t.height).toFixed(3);
+    const b = bot.getBoundingClientRect(), roomB = b.bottom - (m.bottom - ring + 10);
+    if(b.height > roomB) bot.style.scale = Math.max(.4, roomB / b.height).toFixed(3);
+  }
   function fitSeam(){
+    fitCover();
     const el = $('#intro'), ir = el.getBoundingClientRect();
     const t = $('.intro-top').getBoundingClientRect(), b = $('.intro-bottom').getBoundingClientRect();
     el.style.setProperty('--t1', (t.top - ir.top - 12) + 'px');
