@@ -423,6 +423,45 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .intro-top .guest-name.wrap{white-space:normal}
 .intro-top{transform-origin:50% 0}
 @media (max-height:620px){.intro-top{top:6.5%}}.intro-bottom{transform-origin:50% 100%}
+/* ================= PARTY AT THE VENUE ================= */
+#party{padding-bottom:0}
+#party .sub{font-size:17px;font-style:italic;color:#f4dcae;margin-top:4px}
+#party .sub b{font-family:Cinzel,serif;font-style:normal;font-weight:400;font-size:10.5px;letter-spacing:.35em;color:var(--gold);display:block;margin-top:8px;padding-left:.35em}
+.party-stage{position:relative;margin:26px -26px 0;}
+.party-stage svg{display:block;width:100%;height:auto}
+#party .bulb{opacity:.12;transition:opacity .5s ease var(--on,0s)}
+#party.on .bulb{opacity:1;animation:bulbTw var(--tw,2.6s) ease-in-out var(--td,0s) infinite}
+@keyframes bulbTw{50%{opacity:.45}}
+#party .hall-glow{opacity:0;transition:opacity 1.6s ease .4s}
+#party.on .hall-glow{opacity:1}
+#party .chand-in{animation:chandSway 5s ease-in-out infinite;transform-origin:0 0}
+#party .c2 .chand-in{animation-delay:-1.6s}#party .c3 .chand-in{animation-delay:-3.1s}
+@keyframes chandSway{50%{transform:rotate(1.6deg)}}
+#party .dancer{opacity:0;transform:translateY(16px);transition:opacity .8s ease var(--in,0s),transform .9s var(--ease-out) var(--in,0s)}
+#party.on .dancer{opacity:1;transform:none}
+#party .bob{animation:bob var(--bd,.9s) ease-in-out var(--bo,0s) infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(calc(var(--sw,3deg) * -1))}to{transform:translateY(-6px) rotate(var(--sw,3deg))}}
+#party .wave{animation:wave var(--wd,.8s) ease-in-out var(--wo,0s) infinite alternate}
+@keyframes wave{from{transform:rotate(-22deg)}to{transform:rotate(18deg)}}
+#party .beat{animation:beat .42s ease-in-out infinite alternate}
+@keyframes beat{from{transform:rotate(-30deg)}to{transform:rotate(14deg)}}
+#party .note{opacity:0;animation:noteUp 3.4s ease-in var(--nd,0s) infinite}
+@keyframes noteUp{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--nx,10px),-70px)}}
+#party .fw{opacity:0;transform-box:fill-box;transform-origin:center;animation:fw 3.8s ease-out var(--fd,0s) infinite}
+@keyframes fw{0%,8%{opacity:0;transform:scale(.2)}14%{opacity:1}40%{opacity:0;transform:scale(1.1)}100%{opacity:0;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){#party .bob,#party .wave,#party .beat,#party .chand-in,#party .note,#party .fw,#party.on .bulb{animation:none}}
+#party .beam{transform-origin:0 0;animation:beam 6s ease-in-out infinite alternate;opacity:0;transition:opacity 1.4s ease .8s}
+#party .beam.b2{animation-delay:-3s}
+#party.on .beam{opacity:1}
+@keyframes beam{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+#party .sway2{animation:sway2 2.6s ease-in-out infinite alternate}
+@keyframes sway2{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+#party .heart2{opacity:0;animation:noteUp 4s ease-in var(--nd,0s) infinite}
+#party .dust{opacity:0;animation:dust var(--dd,6s) linear var(--do,0s) infinite}
+@keyframes dust{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:1}85%{opacity:.8}100%{opacity:0;transform:translate(var(--dx,8px),-120px) rotate(180deg)}}
+#party .couple-in{opacity:0;transform:translateY(20px) scale(.96);transition:opacity 1s ease .2s,transform 1.2s var(--ease-out) .2s}
+#party.on .couple-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#party .beam,#party .sway2,#party .heart2,#party .dust{animation:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 @media (prefers-reduced-motion:reduce){
@@ -839,6 +878,58 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </div>
   </section>
 
+
+  <!-- ================= PARTY AT THE VENUE: lights come on, guests dance ================= -->
+  <section class="sec dark" id="party">
+    <div class="eyebrow reveal">THE CELEBRATION</div>
+    <h2 class="title gold-text reveal" style="--d:.1s">Join the Festivities</h2>
+    <div class="sub reveal" style="--d:.2s">music, lights &amp; loved ones<b>HOTEL AROMA RESIDENCY · 7 PM</b></div>
+    <div class="party-stage">
+      <svg viewBox="0 0 400 520" aria-hidden="true">
+        <defs>
+          <linearGradient id="hallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0509"/><stop offset=".55" stop-color="#4a0d1a"/><stop offset="1" stop-color="#5c1420"/></linearGradient>
+          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a1c"/><stop offset="1" stop-color="#4a0912"/></linearGradient>
+          <radialGradient id="warmGl" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset=".6" stop-color="#ff9a4a" stop-opacity=".14"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+          <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#d4a84b"/><stop offset="1" stop-color="#8f6118"/></linearGradient>
+          <radialGradient id="bulbG"><stop offset="0" stop-color="#fffbe6"/><stop offset=".4" stop-color="#ffd977"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+          <linearGradient id="drapeG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e1426"/><stop offset=".5" stop-color="#c8283c"/><stop offset="1" stop-color="#8e1426"/></linearGradient>
+          <linearGradient id="nightG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0a2e"/><stop offset="1" stop-color="#4a1838"/></linearGradient>
+        </defs>
+        <rect width="400" height="520" fill="url(#hallG)"/>
+        <!-- three arched windows looking out on fireworks -->
+        <g id="arches"></g>
+        <!-- drapes -->
+        <path d="M0 0 H400 V26 Q350 58 300 26 Q250 58 200 26 Q150 58 100 26 Q50 58 0 26Z" fill="url(#drapeG)"/>
+        <path d="M0 22 Q50 54 100 22 Q150 54 200 22 Q250 54 300 22 Q350 54 400 22" fill="none" stroke="#d4a84b" stroke-width="2"/>
+        <rect class="hall-glow" width="400" height="520" fill="url(#warmGl)"/>
+        <!-- chandeliers -->
+        <g id="chands"></g>
+        <!-- fairy-light strings -->
+        <g id="lights"></g>
+        <!-- floor -->
+        <path d="M0 400 H400 V520 H0Z" fill="url(#floorG)"/>
+        <ellipse cx="200" cy="404" rx="210" ry="10" fill="#ffcf7a" opacity=".12"/>
+        <g id="floorDots" fill="#ffcf7a" opacity=".18"></g>
+        <!-- spotlights on the couple -->
+        <g id="beams"></g>
+        <!-- red carpet + dais -->
+        <g id="dais"></g>
+        <!-- guests (back row), the couple, then the front row -->
+        <g id="crowd"></g>
+        <g id="couple"></g>
+        <g id="crowdF"></g>
+        <g id="dust"></g>
+        <rect y="508" width="400" height="12" fill="#4a0912" opacity=".55"/>
+        <!-- gilded frame -->
+        <g fill="none" stroke="#d4a84b">
+          <rect x="7" y="7" width="386" height="506" rx="4" stroke-width="1.4" opacity=".9"/>
+          <rect x="12" y="12" width="376" height="496" rx="3" stroke-width=".6" opacity=".6"/>
+        </g>
+        <g id="frameOrn" fill="#d4a84b"></g>
+      </svg>
+    </div>
+  </section>
 
   <section class="sec light" id="rituals">
     <div class="eyebrow reveal">THE SACRED MOMENTS</div>
@@ -1315,6 +1406,248 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     const cap = p < .46 ? 0 : p < .62 ? 1 : p < .84 ? 2 : 3;
     if(cap !== lastCap){ caps.forEach((c, i) => c.classList.toggle('on', i === cap)); lastCap = cap; }
   }
+
+  /* ---------- Party at the venue: lights switch on, guests dance ---------- */
+  (function buildParty(){
+    const party = $('#party'); if(!party) return;
+    const P = id => document.getElementById(id);
+    const R = (a, b) => a + Math.random() * (b - a);
+    // arched windows with a night sky and little fireworks
+    const ar = P('arches');
+    [[70, 170], [200, 150], [330, 170]].forEach(([cx, top], k) => {
+      const w = 74, bot = 330, d = `M${cx-w/2} ${bot} V${top+w/2} A${w/2} ${w/2} 0 0 1 ${cx+w/2} ${top+w/2} V${bot}Z`;
+      mk('path', {d, fill:'url(#nightG)', stroke:'#d4a84b', 'stroke-width':3}, ar);
+      for(let i=0;i<6;i++) mk('circle', {cx:R(cx-28, cx+28).toFixed(1), cy:R(top+8, bot-60).toFixed(1), r:R(.5,1.2).toFixed(2), fill:'#fff3d6', opacity:.8}, ar);
+      for(let f=0; f<2; f++){
+        const g = mk('g', {class:'fw', style:`--fd:${(k*1.1 + f*1.9).toFixed(1)}s`}, ar);
+        const fx = R(cx-18, cx+18), fy = R(top+30, top+80), col = ['#ffd977','#ff7aa8','#9fe3ff','#ffb347'][(k+f)%4];
+        for(let r=0;r<12;r++){ const a = r/12*Math.PI*2;
+          mk('line', {x1:(fx+Math.cos(a)*4).toFixed(1), y1:(fy+Math.sin(a)*4).toFixed(1), x2:(fx+Math.cos(a)*15).toFixed(1), y2:(fy+Math.sin(a)*15).toFixed(1), stroke:col, 'stroke-width':1.4, 'stroke-linecap':'round'}, g); }
+      }
+      mk('path', {d:`M${cx-w/2-6} ${bot} H${cx+w/2+6}`, stroke:'#d4a84b', 'stroke-width':4}, ar);
+      // marigold strand down each side of the window
+      for(let y=top+w/2; y<bot; y+=9){ mk('circle', {cx:cx-w/2-8, cy:y, r:3.6, fill: y%18 ? '#ff9a10' : '#ffc81a'}, ar); mk('circle', {cx:cx+w/2+8, cy:y, r:3.6, fill: y%18 ? '#ffc81a' : '#ff9a10'}, ar); }
+    });
+    // chandeliers
+    const ch = P('chands');
+    [[80, 70, 'c1'], [200, 92, 'c2'], [320, 70, 'c3']].forEach(([x, len, c]) => {
+      const g = mk('g', {class:'chand ' + c, transform:`translate(${x} 0)`}, ch);
+      const gi = mk('g', {class:'chand-in'}, g);
+      mk('line', {x1:0, y1:0, x2:0, y2:len, stroke:'#d4a84b', 'stroke-width':1.5}, gi);
+      mk('circle', {cx:0, cy:len+20, r:34, fill:'url(#bulbG)', class:'bulb', opacity:.9, style:'--tw:3.4s'}, gi);
+      mk('path', {d:`M-26 ${len+8} Q0 ${len+30} 26 ${len+8}`, fill:'none', stroke:'#f6e2a6', 'stroke-width':2.2}, gi);
+      mk('path', {d:`M-16 ${len+2} Q0 ${len+18} 16 ${len+2}`, fill:'none', stroke:'#f6e2a6', 'stroke-width':1.8}, gi);
+      for(let i=-3;i<=3;i++){ const cx = i*8.5, cy = len + 8 + (9 - Math.abs(i)*2.6) + 4;
+        mk('line', {x1:cx, y1:cy-6, x2:cx, y2:cy+6, stroke:'#fff3c4', 'stroke-width':1}, gi);
+        mk('path', {d:`M${cx} ${cy+5} l-2.4 4 l2.4 4 l2.4 -4z`, fill:'#e9f6ff', opacity:.9}, gi); }
+      for(let i=-2;i<=2;i++) mk('circle', {cx:i*13, cy:len+4-Math.abs(i)*1.5, r:3, fill:'#fff6cc', class:'bulb', style:`--tw:${R(1.6,3).toFixed(1)}s;--td:${-R(0,2).toFixed(1)}s`}, gi);
+    });
+    // fairy lights: three swags that switch on bulb by bulb
+    const lt = P('lights'); let n = 0;
+    [[0, 60, 400, 60, 46], [0, 118, 400, 118, 40], [-10, 360, 410, 360, -24]].forEach(([x1, y1, x2, y2, sag], row) => {
+      const pts = []; for(let k=0;k<=24;k++){ const t = k/24; pts.push([x1+(x2-x1)*t, y1+(y2-y1)*t + Math.sin(Math.PI*t)*sag]); }
+      mk('path', {d:'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'), fill:'none', stroke:'#3a1a10', 'stroke-width':1, opacity:.8}, lt);
+      pts.forEach(([x, y], k) => {
+        const col = ['#ffe08a','#fff6d0','#ffc35c','#ffd3e0'][(k+row)%4];
+        mk('circle', {cx:x.toFixed(1), cy:(y+3).toFixed(1), r:7, fill:'url(#bulbG)', class:'bulb', opacity:.5, style:`--on:${(n*.03).toFixed(2)}s;--tw:${R(1.8,3.4).toFixed(1)}s;--td:${(n*.03 + R(0,1.5)).toFixed(2)}s`}, lt);
+        mk('circle', {cx:x.toFixed(1), cy:(y+3).toFixed(1), r:2.2, fill:col, class:'bulb', style:`--on:${(n*.03).toFixed(2)}s;--tw:${R(1.8,3.4).toFixed(1)}s;--td:${(n*.03 + R(0,1.5)).toFixed(2)}s`}, lt);
+        n++;
+      });
+    });
+    const fd = P('floorDots');
+    for(let i=0;i<26;i++) mk('ellipse', {cx:R(0,400).toFixed(0), cy:R(412,470).toFixed(0), rx:R(6,16).toFixed(0), ry:2, }, fd);
+
+    // ---- guests: chibi Bengali partygoers ----
+    let crowd = P('crowd');
+    const SK = ['#f3c9a0','#e9b88e','#d9a47a','#f5d2ae'];
+    function face(g, hy, skin, hair, female){
+      if(female) mk('circle', {cx:0, cy:hy-11, r:7, fill:hair}, g);              // bun
+      mk('circle', {cx:0, cy:hy, r:13, fill:skin, stroke:'#5a3826', 'stroke-width':1}, g);
+      mk('path', {d: female ? `M-13 ${hy} Q-13 ${hy-15} 0 ${hy-14} Q13 ${hy-15} 13 ${hy} Q8 ${hy-9} 0 ${hy-9} Q-8 ${hy-9} -13 ${hy}Z`
+                            : `M-13 ${hy-1} Q-12 ${hy-16} 0 ${hy-15} Q12 ${hy-16} 13 ${hy-1} Q6 ${hy-8} -13 ${hy-1}Z`, fill:hair}, g);
+      mk('circle', {cx:-4.5, cy:hy+1, r:1.6, fill:'#2b1a12'}, g); mk('circle', {cx:4.5, cy:hy+1, r:1.6, fill:'#2b1a12'}, g);
+      mk('path', {d:`M-3 ${hy+6} Q0 ${hy+9} 3 ${hy+6}`, fill:'none', stroke:'#7a3420', 'stroke-width':1.2, 'stroke-linecap':'round'}, g);
+      mk('circle', {cx:-8, cy:hy+5, r:2.4, fill:'#ff8a8a', opacity:.45}, g); mk('circle', {cx:8, cy:hy+5, r:2.4, fill:'#ff8a8a', opacity:.45}, g);
+      if(female) mk('circle', {cx:0, cy:hy-5, r:1.3, fill:'#c8162c'}, g);
+    }
+    function arm(g, sx, sy, len, up, skin, sleeve, cls, vars){
+      const a = mk('g', {transform:`translate(${sx} ${sy})`}, g);
+      const w = mk('g', {class:cls, style:vars}, a);
+      const ang = up * Math.PI/180, hx = Math.sin(ang)*len, hy = -Math.cos(ang)*len;
+      mk('line', {x1:0, y1:0, x2:hx.toFixed(1), y2:hy.toFixed(1), stroke:sleeve, 'stroke-width':6, 'stroke-linecap':'round'}, w);
+      mk('circle', {cx:hx.toFixed(1), cy:hy.toFixed(1), r:3.4, fill:skin}, w);
+      return w;
+    }
+    function guest(x, y, sc, kind, i){
+      const outer = mk('g', {transform:`translate(${x} ${y}) scale(${sc})`}, crowd);
+      const dn = mk('g', {class:'dancer', style:`--in:${(.3 + i*.08).toFixed(2)}s`}, outer);
+      const g = mk('g', {class:'bob', style:`--bd:${R(.7,1.05).toFixed(2)}s;--bo:${-R(0,1).toFixed(2)}s;--sw:${R(2,5).toFixed(1)}deg`}, dn);
+      const skin = SK[i % SK.length], hair = '#2b1a12';
+      mk('ellipse', {cx:0, cy:1, rx:18, ry:4, fill:'#000', opacity:.25}, g);
+      if(kind === 'saree'){
+        const sar = ['#c8162c','#e0701a','#d63384','#1f8a70','#7b2cbf','#d4a017'][i % 6];
+        const brd = ['#ffd24a','#fff0b0','#ffd24a','#ffd24a','#ffd24a','#c8162c'][i % 6];
+        arm(g, -10, -54, 22, R(-150,-110), skin, sar, 'wave', `--wd:${R(.6,.9).toFixed(2)}s;--wo:${-R(0,1).toFixed(2)}s`);
+        mk('path', {d:'M-12 -40 L-19 0 H19 L12 -40Z', fill:sar, stroke:'#5a1a10', 'stroke-width':.8}, g);
+        mk('path', {d:'M-19 -3 H19', stroke:brd, 'stroke-width':3}, g);
+        mk('rect', {x:-11, y:-60, width:22, height:22, rx:6, fill:sar, stroke:'#5a1a10', 'stroke-width':.8}, g);
+        mk('path', {d:'M9 -60 L-12 -36 L-8 -33 L12 -54Z', fill:brd, opacity:.85}, g);
+        arm(g, 10, -54, 22, R(110,160), skin, sar, 'wave', `--wd:${R(.6,.9).toFixed(2)}s;--wo:${-R(0,1).toFixed(2)}s`);
+        face(g, -74, skin, hair, true);
+      } else if(kind === 'panjabi'){
+        const pj = ['#fff3d6','#ffd166','#9ad1d4','#f4a261','#e9c46a'][i % 5];
+        arm(g, -11, -56, 22, R(-160,-120), skin, pj, 'wave', `--wd:${R(.6,.9).toFixed(2)}s;--wo:${-R(0,1).toFixed(2)}s`);
+        mk('rect', {x:-8, y:-22, width:6, height:22, fill:'#fffdf6', stroke:'#8a7a60', 'stroke-width':.6}, g);
+        mk('rect', {x:2, y:-22, width:6, height:22, fill:'#fffdf6', stroke:'#8a7a60', 'stroke-width':.6}, g);
+        mk('path', {d:'M-12 -62 Q0 -66 12 -62 L14 -18 H-14Z', fill:pj, stroke:'#5a3826', 'stroke-width':.8}, g);
+        mk('path', {d:'M0 -62 V-46', stroke:'#b07a2a', 'stroke-width':1.2}, g);
+        arm(g, 11, -56, 22, R(40,90), skin, pj, 'wave', `--wd:${R(.6,.9).toFixed(2)}s;--wo:${-R(0,1).toFixed(2)}s`);
+        face(g, -76, skin, hair, false);
+      } else if(kind === 'dhaki'){
+        // the dhaki with his big dhak drum and kash-flower plume
+        mk('rect', {x:-8, y:-22, width:6, height:22, fill:'#fffdf6'}, g); mk('rect', {x:2, y:-22, width:6, height:22, fill:'#fffdf6'}, g);
+        mk('path', {d:'M-12 -62 Q0 -66 12 -62 L14 -18 H-14Z', fill:'#fffdf6', stroke:'#5a3826', 'stroke-width':.8}, g);
+        mk('path', {d:'M-12 -60 L12 -26', stroke:'#c8162c', 'stroke-width':4}, g);
+        face(g, -76, skin, hair, false);
+        const dr = mk('g', {transform:'translate(-26 -36) rotate(-12)'}, g);
+        mk('rect', {x:-14, y:-13, width:28, height:26, rx:9, fill:'#a8322a', stroke:'#5a1a10', 'stroke-width':1}, dr);
+        mk('path', {d:'M-14 -6 H14 M-14 6 H14', stroke:'#ffd24a', 'stroke-width':1.4}, dr);
+        mk('ellipse', {cx:-14, cy:0, rx:3, ry:13, fill:'#f6e7c8', stroke:'#5a1a10', 'stroke-width':.8}, dr);
+        for(let k=0;k<5;k++) mk('ellipse', {cx:-8+k*4, cy:-22-Math.sin(k/4*Math.PI)*6, rx:3.2, ry:9, transform:`rotate(${-24+k*12} ${-8+k*4} -14)`, fill:'#fffdf6', opacity:.95}, dr);
+        const st = mk('g', {transform:'translate(-11 -54)'}, g); const b = mk('g', {class:'beat'}, st);
+        mk('line', {x1:0, y1:0, x2:-14, y2:12, stroke:'#fffdf6', 'stroke-width':6, 'stroke-linecap':'round'}, b);
+        mk('line', {x1:-14, y1:12, x2:-32, y2:4, stroke:'#7a4a1a', 'stroke-width':2, 'stroke-linecap':'round'}, b);
+        arm(g, 11, -56, 20, 150, skin, '#fffdf6', 'wave', '--wd:.42s');
+        for(let k=0;k<3;k++) mk('text', {x:-40, y:-60, class:'note', 'font-size':14, fill:'#ffd977', style:`--nd:${k*1.1}s;--nx:${-10+k*8}px`}, g).textContent = k%2 ? '♫' : '♪';
+      } else if(kind === 'suit'){
+        const sc = ['#22273a','#3a3f4a','#5a1020','#1f3b5a','#2e2e2e'][i % 5], tie = ['#c8162c','#d4a84b','#7b2cbf','#c8162c','#1f8a70'][i % 5];
+        arm(g, -11, -56, 22, R(-160,-120), skin, sc, 'wave', `--wd:${R(.6,.9).toFixed(2)}s;--wo:${-R(0,1).toFixed(2)}s`);
+        mk('rect', {x:-9, y:-24, width:7, height:24, fill:'#1a1c24'}, g); mk('rect', {x:2, y:-24, width:7, height:24, fill:'#1a1c24'}, g);
+        mk('path', {d:'M-10 -1 h8 v2 h-9z M2 -1 h8 l1 2 h-9z', fill:'#0d0d10'}, g);
+        mk('path', {d:'M-13 -64 Q0 -68 13 -64 L14 -22 H-14Z', fill:sc, stroke:'#111', 'stroke-width':.7}, g);
+        mk('path', {d:'M-6 -65 L0 -48 L6 -65Z', fill:'#fffdf6'}, g);
+        mk('path', {d:'M0 -63 l-2 3 l2 11 l2 -11z', fill:tie}, g);
+        mk('path', {d:'M-6 -65 L0 -48 L-3 -40 M6 -65 L0 -48', fill:'none', stroke:'#000', 'stroke-width':.6, opacity:.6}, g);
+        mk('circle', {cx:0, cy:-36, r:1, fill:'#d4a84b'}, g); mk('circle', {cx:0, cy:-30, r:1, fill:'#d4a84b'}, g);
+        mk('path', {d:'M-12 -46 h5', stroke:'#fffdf6', 'stroke-width':1.2}, g);
+        arm(g, 11, -56, 22, R(40,100), skin, sc, 'wave', `--wd:${R(.6,.9).toFixed(2)}s;--wo:${-R(0,1).toFixed(2)}s`);
+        face(g, -76, skin, hair, false);
+      } else if(kind === 'kid'){
+        const c = ['#ff6b8a','#4cc9f0','#ffd166'][i % 3];
+        arm(g, -9, -44, 15, -140, skin, c, 'wave', '--wd:.5s');
+        arm(g, 9, -44, 15, 140, skin, c, 'wave', '--wd:.5s;--wo:-.25s');
+        mk('path', {d:'M-10 -48 Q0 -51 10 -48 L15 -14 H-15Z', fill:c, stroke:'#5a3826', 'stroke-width':.8}, g);
+        mk('rect', {x:-6, y:-14, width:4.5, height:14, fill:skin}, g); mk('rect', {x:1.5, y:-14, width:4.5, height:14, fill:skin}, g);
+        face(g, -60, skin, hair, i % 2 === 0);
+      }
+    }
+
+    // ---- the couple on their dais, under two soft spotlights ----
+    function buildCouple(){
+      const bm = P('beams');
+      [[60,-10,'b1'],[340,-10,'b2']].forEach(([x, y, c]) => {
+        const g = mk('g', {transform:`translate(${x} ${y})`}, bm);
+        const tx = 200 - x;
+        mk('path', {class:'beam ' + c, d:`M-6 0 L6 0 L${tx+70} 470 L${tx-70} 470Z`, fill:'url(#beamG)', opacity:.5}, g);
+      });
+      const ds = P('dais');
+      mk('path', {d:'M168 520 L186 440 H214 L232 520Z', fill:'#a3122a'}, ds);
+      mk('path', {d:'M168 520 L186 440 M232 520 L214 440', stroke:'#d4a84b', 'stroke-width':1.6}, ds);
+      for(let i=0;i<9;i++) mk('ellipse', {cx:R(180,220).toFixed(1), cy:R(452,515).toFixed(1), rx:2.6, ry:1.6, fill: i%2 ? '#ff9a10' : '#fff3d6', opacity:.9}, ds);
+      const dsc = mk('g', {transform:'translate(200 440) scale(.78) translate(-200 -440)'}, ds);
+      mk('ellipse', {cx:200, cy:446, rx:96, ry:15, fill:'#5e0d18'}, dsc);
+      mk('ellipse', {cx:200, cy:441, rx:96, ry:15, fill:'url(#goldG)'}, dsc);
+      mk('ellipse', {cx:200, cy:439, rx:88, ry:11.5, fill:'#b0182e'}, dsc);
+      mk('ellipse', {cx:200, cy:439, rx:80, ry:9, fill:'none', stroke:'#f6e2a6', 'stroke-width':.8, 'stroke-dasharray':'2 3'}, dsc);
+      // royal settee behind them
+      mk('path', {d:'M142 438 V378 Q142 350 170 348 Q200 326 230 348 Q258 350 258 378 V438Z', fill:'#7a0f20', stroke:'url(#goldG)', 'stroke-width':4}, dsc);
+      mk('path', {d:'M152 432 V382 Q152 362 172 360 Q200 342 228 360 Q248 362 248 382 V432Z', fill:'none', stroke:'#f6e2a6', 'stroke-width':.8, opacity:.7}, dsc);
+      mk('circle', {cx:200, cy:338, r:6, fill:'url(#goldG)'}, dsc);
+      for(let i=0;i<11;i++){ const t = i/10, x = 142 + 116*t, y = 352 - Math.sin(Math.PI*t)*26; mk('circle', {cx:x.toFixed(1), cy:y.toFixed(1), r:3.4, fill: i%2 ? '#ffc81a' : '#ff8a00'}, dsc); }
+
+      const cp = mk('g', {class:'couple-in'}, P('couple'));
+      const sw = mk('g', {transform:'translate(200 440)'}, cp);
+      const sg = mk('g', {class:'sway2'}, sw);
+      const garland = (g, cx, top, w) => { for(let k=0;k<=12;k++){ const t = k/12, x = cx - w*Math.cos(Math.PI*t), y = top + w*1.25*Math.sin(Math.PI*t);
+          mk('circle', {cx:x.toFixed(1), cy:y.toFixed(1), r:2.8, fill: k%2 ? '#ffc81a' : '#ff8a00'}, g); }
+        mk('circle', {cx, cy:top + w*1.25 + 3, r:3.6, fill:'#c8162c'}, g); };
+      const SKN = '#f3c9a0', HAIR = '#2b1a12';
+      // groom (left)
+      const gr = mk('g', {transform:'translate(-17 0) scale(1.06)'}, sg);
+      mk('path', {d:'M-12 -34 L-14 0 H14 L12 -34Z', fill:'#fffdf6', stroke:'#8a7a60', 'stroke-width':.7}, gr);
+      mk('path', {d:'M-3 -30 L-4 0 M3 -30 L4 0', stroke:'#e4d9c0', 'stroke-width':.8}, gr);
+      mk('path', {d:'M-14 -74 Q0 -78 14 -74 L15 -32 H-15Z', fill:'#fff1cf', stroke:'#8a6a3a', 'stroke-width':.8}, gr);
+      mk('path', {d:'M-15 -38 H15', stroke:'#d4a84b', 'stroke-width':1.6}, gr);
+      mk('path', {d:'M-13 -72 L13 -40', stroke:'#c8162c', 'stroke-width':5}, gr);
+      mk('path', {d:'M-13 -72 L13 -40', stroke:'#ffd24a', 'stroke-width':.8}, gr);
+      mk('line', {x1:-14, y1:-68, x2:-18, y2:-40, stroke:'#fff1cf', 'stroke-width':6, 'stroke-linecap':'round'}, gr);
+      mk('circle', {cx:-18, cy:-39, r:3.2, fill:SKN}, gr);
+      mk('line', {x1:14, y1:-68, x2:21, y2:-46, stroke:'#fff1cf', 'stroke-width':6, 'stroke-linecap':'round'}, gr);
+      mk('circle', {cx:22, cy:-45, r:3.2, fill:SKN}, gr);
+      garland(gr, 0, -74, 9);
+      mk('circle', {cx:0, cy:-92, r:15, fill:SKN, stroke:'#5a3826', 'stroke-width':1}, gr);
+      mk('path', {d:'M-15 -93 Q-14 -109 0 -108 Q14 -109 15 -93 Q7 -101 -15 -93Z', fill:HAIR}, gr);
+      mk('circle', {cx:-5, cy:-91, r:1.7, fill:'#2b1a12'}, gr); mk('circle', {cx:5, cy:-91, r:1.7, fill:'#2b1a12'}, gr);
+      mk('path', {d:'M-3 -85 Q0 -82 3 -85', fill:'none', stroke:'#7a3420', 'stroke-width':1.2, 'stroke-linecap':'round'}, gr);
+      mk('circle', {cx:-9, cy:-86, r:2.6, fill:'#ff8a8a', opacity:.5}, gr); mk('circle', {cx:9, cy:-86, r:2.6, fill:'#ff8a8a', opacity:.5}, gr);
+      mk('path', {d:'M0 -100 v4', stroke:'#c8162c', 'stroke-width':1.6, 'stroke-linecap':'round'}, gr);
+      // topor: band, petal fan, dome
+      mk('path', {d:'M-17 -104 Q0 -109 17 -104 L17 -112 Q0 -117 -17 -112Z', fill:'#fffdf6', stroke:'#8a6a3a', 'stroke-width':.8}, gr);
+      mk('path', {d:'M-17 -106 Q0 -111 17 -106', fill:'none', stroke:'#d4a84b', 'stroke-width':1.2}, gr);
+      [[-13,-122],[-6,-127],[0,-129],[6,-127],[13,-122]].forEach(([x, y]) => mk('path', {d:`M${x-5} -112 Q${x-6} ${y} ${x} ${y-2} Q${x+6} ${y} ${x+5} -112Z`, fill:'#fffdf6', stroke:'#8a6a3a', 'stroke-width':.7}, gr));
+      mk('circle', {cx:0, cy:-121, r:2, fill:'#c8162c'}, gr);
+      mk('path', {d:'M-7 -128 Q0 -142 7 -128Z', fill:'#fffdf6', stroke:'#8a6a3a', 'stroke-width':.7}, gr);
+      mk('circle', {cx:0, cy:-142, r:2.2, fill:'#d4a84b'}, gr);
+      // bride (right)
+      const br = mk('g', {transform:'translate(17 0) scale(1.06)'}, sg);
+      mk('path', {d:'M-15 -98 Q-24 -60 -18 -36 L18 -36 Q22 -64 15 -98 Q0 -112 -15 -98Z', fill:'#b3122a', opacity:.95}, br);   // veil behind
+      mk('path', {d:'M-12 -40 L-19 0 H19 L12 -40Z', fill:'#c8162c', stroke:'#6d0f1b', 'stroke-width':.8}, br);
+      mk('path', {d:'M-19 -4 H19', stroke:'#ffd24a', 'stroke-width':3.4}, br);
+      for(let k=0;k<5;k++) mk('circle', {cx:-12+k*6, cy:-18+(k%2)*6, r:1.1, fill:'#ffd24a'}, br);
+      mk('rect', {x:-11, y:-66, width:22, height:28, rx:6, fill:'#c8162c', stroke:'#6d0f1b', 'stroke-width':.8}, br);
+      mk('path', {d:'M10 -66 L-12 -38 L-7 -36 L13 -58Z', fill:'#ffd24a', opacity:.9}, br);
+      mk('line', {x1:-11, y1:-62, x2:-20, y2:-46, stroke:'#c8162c', 'stroke-width':6, 'stroke-linecap':'round'}, br);
+      mk('circle', {cx:-21, cy:-45, r:3.2, fill:SKN}, br);
+      mk('path', {d:'M-18.5 -50 l-3.5 1.6 M-18 -48 l-3.5 1.6', stroke:'#fffdf6', 'stroke-width':1.6}, br);
+      mk('line', {x1:11, y1:-62, x2:16, y2:-40, stroke:'#c8162c', 'stroke-width':6, 'stroke-linecap':'round'}, br);
+      mk('circle', {cx:16, cy:-39, r:3.2, fill:SKN}, br);
+      garland(br, 0, -66, 8);
+      mk('circle', {cx:0, cy:-84, r:14, fill:SKN, stroke:'#5a3826', 'stroke-width':1}, br);
+      mk('path', {d:'M-14 -84 Q-14 -100 0 -99 Q14 -100 14 -84 Q9 -94 0 -94 Q-9 -94 -14 -84Z', fill:HAIR}, br);
+      mk('path', {d:'M0 -99 V-93', stroke:'#e0102a', 'stroke-width':1.6}, br);
+      mk('circle', {cx:0, cy:-90, r:1.6, fill:'#c8162c'}, br);
+      [[-5,-93],[-2.5,-94],[2.5,-94],[5,-93]].forEach(([x,y]) => mk('circle', {cx:x, cy:y, r:.7, fill:'#fffdf6'}, br));
+      mk('path', {d:'M-6.5 -84 q2 1.6 4 0 M2.5 -84 q2 1.6 4 0', fill:'none', stroke:'#2b1a12', 'stroke-width':1.3, 'stroke-linecap':'round'}, br);
+      mk('path', {d:'M-2.5 -78 Q0 -76 2.5 -78', fill:'none', stroke:'#b0303a', 'stroke-width':1.2, 'stroke-linecap':'round'}, br);
+      mk('circle', {cx:3.5, cy:-80, r:2, fill:'none', stroke:'#ffd24a', 'stroke-width':.8}, br);
+      mk('circle', {cx:-8.5, cy:-79, r:2.6, fill:'#ff8a8a', opacity:.55}, br); mk('circle', {cx:8.5, cy:-79, r:2.6, fill:'#ff8a8a', opacity:.55}, br);
+      // white lace mukut
+      mk('path', {d:'M-14 -98 L-12 -106 L-8 -101 L-5 -111 L-2 -103 L0 -115 L2 -103 L5 -111 L8 -101 L12 -106 L14 -98 Q0 -103 -14 -98Z', fill:'#fffdf6', stroke:'#b9a47a', 'stroke-width':.7}, br);
+      mk('circle', {cx:0, cy:-104, r:1.6, fill:'#c8162c'}, br);
+      mk('path', {d:'M-15 -98 Q0 -104 15 -98', fill:'none', stroke:'#ffd24a', 'stroke-width':1.6}, br);
+      // little hearts drifting up from the couple
+      for(let k=0;k<4;k++) mk('path', {class:'heart2', d:'M0 3 C-4 -1 -7 -5 -4 -7.5 C-2 -9 0 -7 0 -5.5 C0 -7 2 -9 4 -7.5 C7 -5 4 -1 0 3Z', fill:'#ff5c7a',
+        style:`--nd:${k}s;--nx:${(k-1.5)*14}px`}, mk('g', {transform:`translate(${-8 + k*6} -168)`}, sg));
+      // gold dust drifting through the light
+      const du = P('dust');
+      for(let k=0;k<22;k++) mk('path', {class:'dust', d:'M0 -3 L.8 -.8 L3 0 L.8 .8 L0 3 L-.8 .8 L-3 0 L-.8 -.8Z', fill:'#fff0b8',
+        style:`--dd:${R(4,8).toFixed(1)}s;--do:${-R(0,8).toFixed(1)}s;--dx:${R(-20,20).toFixed(0)}px`}, mk('g', {transform:`translate(${R(120,280).toFixed(0)} ${R(320,470).toFixed(0)})`}, du));
+      // corner flourishes on the frame
+      const fo = P('frameOrn');
+      [[18,18,0],[382,18,90],[382,502,180],[18,502,270]].forEach(([x,y,r]) => {
+        const g = mk('g', {transform:`translate(${x} ${y}) rotate(${r})`}, fo);
+        mk('path', {d:'M0 0 Q14 2 22 12 Q12 6 0 8Z M0 0 Q2 14 12 22 Q6 12 8 0Z', opacity:.9}, g);
+        mk('circle', {cx:5, cy:5, r:2.6}, g);
+      });
+    }
+    // back row (smaller, further away) then front row
+    [[24,'suit'],[62,'saree'],[100,'panjabi'],[136,'kid'],[264,'saree'],[300,'suit'],[338,'saree'],[376,'panjabi']].forEach(([x, k], i) => guest(x, 438, .92, k, i));
+    crowd = P('crowdF');
+    [[16,'suit'],[72,'saree'],[330,'saree'],[386,'kid']].forEach(([x, k], i) => guest(x, 470, 1.04, k, i + 8));
+    [[40,'saree'],[100,'dhaki'],[140,'suit'],[264,'saree'],[312,'panjabi'],[366,'suit']].forEach(([x, k], i) => guest(x, 504, 1.15, k, i + 12));
+    buildCouple();
+    new IntersectionObserver(es => es.forEach(e => party.classList.toggle('on', e.isIntersecting)), {threshold:.25}).observe(party);
+  })();
 
   /* ---------- Scroll-linked motion ---------- */
   const bar = $('#progress i'), heroInner = $('#heroInner'), toran = $('.toran'),
