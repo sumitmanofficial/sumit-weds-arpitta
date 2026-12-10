@@ -219,7 +219,7 @@ body.locked{overflow:hidden;height:100svh;touch-action:none}
 .intro-top{top:10%}
 .intro-top .generic{font-size:46px}
 .guest-line{font-family:"Pinyon Script",cursive;font-size:34px;color:var(--wine);line-height:1.2;margin-bottom:14px;overflow-wrap:anywhere}
-#autoBtn{position:fixed;z-index:45;bottom:calc(18px + env(safe-area-inset-bottom));right:max(16px,calc(50% - 240px + 16px));
+#autoBtn{position:fixed;z-index:45;bottom:calc(18px + env(safe-area-inset-bottom));right:max(16px,calc(50% - var(--w) / 2 + 16px));
   width:46px;height:46px;border-radius:50%;border:1px solid rgba(212,168,75,.6);cursor:pointer;display:grid;place-items:center;
   color:var(--gold-hi);background:rgba(42,5,9,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   box-shadow:0 8px 22px rgba(0,0,0,.4);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;
@@ -464,11 +464,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){#party .beam,#party .sway2,#party .heart2,#party .dust{animation:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* Foldables / wide screens (never regular phones, which are all < 540px wide):
+   keep the card in phone proportions so text and animations don't collide on squarer screens. */
+@media (min-width:540px){
+  :root{--w:min(480px,57vh)}
+  .door .mandala{width:min(172%,44vh)}
+}
+@supports (height:1svh){@media (min-width:540px){
+  :root{--w:min(480px,57svh)}
+  .door .mandala{width:min(172%,44svh)}
+}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
   .reveal{transition-duration:.4s}
 }
-@media (min-width:481px){
+@media (min-width:481px) and (hover:hover) and (pointer:fine){
   body::before{content:"Best viewed on your phone";position:fixed;bottom:18px;left:0;right:0;text-align:center;
     font-family:Cinzel,serif;font-size:10px;letter-spacing:.4em;color:rgba(212,168,75,.35);pointer-events:none}
 }
