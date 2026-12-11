@@ -462,6 +462,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #party .couple-in{opacity:0;transform:translateY(20px) scale(.96);transition:opacity 1s ease .2s,transform 1.2s var(--ease-out) .2s}
 #party.on .couple-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#party .beam,#party .sway2,#party .heart2,#party .dust{animation:none}}
+/* music toggle: dancing gold bars while the song plays */
+#musicBtn{position:fixed;z-index:45;bottom:calc(18px + env(safe-area-inset-bottom));left:max(16px,calc(50% - var(--w) / 2 + 16px));
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(212,168,75,.6);cursor:pointer;display:grid;place-items:center;
+  color:var(--gold-hi);background:rgba(42,5,9,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 8px 22px rgba(0,0,0,.4);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;
+  transition:opacity .6s ease,transform .6s var(--ease-out)}
+#musicBtn.show{opacity:1;transform:none;pointer-events:auto}
+#musicBtn .eq{display:flex;align-items:flex-end;gap:2.5px;height:16px}
+#musicBtn .eq i{width:3px;height:100%;border-radius:2px;background:linear-gradient(var(--gold-hi),var(--gold));transform-origin:50% 100%;animation:eq .9s ease-in-out infinite alternate}
+#musicBtn .eq i:nth-child(2){animation-duration:.7s;animation-delay:-.3s}#musicBtn .eq i:nth-child(3){animation-duration:1.1s;animation-delay:-.6s}#musicBtn .eq i:nth-child(4){animation-duration:.8s;animation-delay:-.2s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+#musicBtn .off{display:none;width:20px;height:20px}
+#musicBtn.muted .eq{display:none}#musicBtn.muted .off{display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* Foldables / wide screens (never regular phones, which are all < 540px wide):
@@ -526,6 +539,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <svg class="pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
   <svg class="play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
 </button>
+<button id="musicBtn" aria-label="Mute or play music">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/><path d="M3 3l18 18"/></svg>
+</button>
+<audio id="song" src="assets/wedding-song.mp3" loop preload="auto"></audio>
 <canvas id="fx"></canvas>
 
 <!-- ================= INTRO / DOORS ================= -->
@@ -1227,6 +1245,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   function open(){
     if(opened) return; opened = true;
     chime(); navigator.vibrate && navigator.vibrate(25);
+    musicStart();
     // press → seal flares & ribbon unties → doors open → card revealed
     const T = reduce ? [0, 50, 100, 300] : [170, 1350, 1800, 3650];
     intro.classList.add('press');
@@ -1240,6 +1259,31 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       autoTimer = setTimeout(autoStart, 1600);
     }, T[3]);
   }
+
+  /* ---------- Wedding song: starts with the seal tap, loops, can be muted ---------- */
+  const song = $('#song'), musicBtn = $('#musicBtn');
+  let musicWanted = false, fadeRaf = 0;
+  function fadeTo(v, ms){
+    cancelAnimationFrame(fadeRaf);
+    const from = song.volume, t0 = performance.now();
+    const step = now => { const t = Math.min(1, (now - t0) / ms); song.volume = from + (v - from) * t; if(t < 1) fadeRaf = requestAnimationFrame(step); };
+    fadeRaf = requestAnimationFrame(step);
+  }
+  function musicPlay(){ song.volume = 0; const pr = song.play(); if(pr) pr.catch(() => musicBtn.classList.add('muted')); fadeTo(.85, 2200); musicBtn.classList.remove('muted'); }
+  function musicStart(){
+    if(musicWanted) return;
+    musicWanted = true; musicPlay();
+    setTimeout(() => musicBtn.classList.add('show'), 1800);
+  }
+  musicBtn.addEventListener('click', () => {
+    if(song.paused){ musicWanted = true; musicPlay(); }
+    else { musicWanted = false; song.pause(); musicBtn.classList.add('muted'); }
+  });
+  // pause when the guest switches apps or locks the phone, resume when they come back
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden) song.pause();
+    else if(musicWanted) musicPlay();
+  });
 
   /* ---------- Gentle auto-scroll after opening ---------- */
   const autoBtn = $('#autoBtn');
@@ -1272,7 +1316,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   }
   // any touch, wheel, click or key from the guest hands control back to them
   ['touchstart','wheel','mousedown','keydown'].forEach(ev => addEventListener(ev, e => {
-    if((auto.on || autoTimer) && opened && !autoBtn.contains(e.target)) autoStop();
+    if((auto.on || autoTimer) && opened && !autoBtn.contains(e.target) && !musicBtn.contains(e.target)) autoStop();
   }, {passive:true}));
   autoBtn.addEventListener('click', () => auto.on ? autoStop() : autoStart());
   $('.seal-wrap').addEventListener('click', open);
