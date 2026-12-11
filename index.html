@@ -1262,7 +1262,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
   /* ---------- Wedding song: starts with the seal tap, loops, can be muted ---------- */
   const song = $('#song'), musicBtn = $('#musicBtn');
-  const SONG_URL = 'assets/wedding-song.mp3', SONG_CACHE = 'sa-wedding-song-v1';
+  const SONG_URL = 'assets/wedding-song.m4a', SONG_CACHE = 'sa-wedding-song-v2';
+  if('caches' in window) caches.delete('sa-wedding-song-v1').catch(() => {});   // free the old, larger copy
   let musicWanted = false, fadeRaf = 0, songBlobUrl = '', songPending = false;
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
   // While the guest is still on the cover, fetch the whole song once, keep it on the phone (Cache Storage)
@@ -1282,7 +1283,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         const net = await fetch(SONG_URL, {cache:'reload'});
         if(net.status !== 200) throw 0;
         const blob = await net.blob();
-        r = new Response(blob, {headers:{'Content-Type':'audio/mpeg'}});
+        r = new Response(blob, {headers:{'Content-Type':'audio/mp4'}});
         await c.put(SONG_URL, r.clone());
       }
       songIsReady(URL.createObjectURL(await r.blob()));
