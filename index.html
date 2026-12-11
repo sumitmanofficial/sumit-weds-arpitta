@@ -1263,21 +1263,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   /* ---------- Wedding song: starts with the seal tap, loops, can be muted ---------- */
   const song = $('#song'), musicBtn = $('#musicBtn');
   const SONG_URL = 'assets/wedding-song.mp3', SONG_CACHE = 'sa-wedding-song-v1';
-  let musicWanted = false, fadeRaf = 0, songBlobUrl = '';
-  // Keep the song on the guest's phone (Cache Storage): downloaded once, then played from the device on every later visit.
+  let musicWanted = false, fadeRaf = 0, songBlobUrl = '', songPending = false;
+  const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+  // While the guest is still on the cover, fetch the whole song once, keep it on the phone (Cache Storage)
+  // and pre-buffer it, so it starts the instant the golden seal is pressed. Later visits skip the download.
+  function songIsReady(url){
+    songBlobUrl = url;
+    song.src = url; song.preload = 'auto'; song.load();          // decode ahead of the tap
+    if(songPending && musicWanted){ songPending = false; startPlayback(); }
+  }
   (async function loadSong(){
     try{
-      if(!('caches' in window)) return;
+      if(!('caches' in window)) throw 0;
       const c = await caches.open(SONG_CACHE);
       let r = await c.match(SONG_URL);
       if(!r){
         const net = await fetch(SONG_URL);
-        if(!net.ok) return;
+        if(!net.ok) throw 0;
         await c.put(SONG_URL, net.clone()); r = net;
       }
-      songBlobUrl = URL.createObjectURL(await r.blob());
-      if(!song.getAttribute('src')) song.src = songBlobUrl;   // not started yet: use the stored copy
-    }catch(e){}
+      songIsReady(URL.createObjectURL(await r.blob()));
+    }catch(e){ songIsReady(SONG_URL); }                         // no cache support: let the browser buffer it directly
   })();
   function fadeTo(v, ms){
     cancelAnimationFrame(fadeRaf);
@@ -1289,13 +1295,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     };
     fadeRaf = requestAnimationFrame(step);
   }
-  function musicPlay(){
-    if(!song.getAttribute('src')) song.src = songBlobUrl || SONG_URL;   // tapped before the stored copy was ready
+  function startPlayback(){
     try{ song.volume = .05; }catch(e){}
     const pr = song.play();
-    if(pr) pr.then(() => fadeTo(.85, 2200)).catch(() => { try{ song.volume = .85; }catch(e){} musicBtn.classList.add('muted'); });
-    else fadeTo(.85, 2200);
+    if(pr) pr.then(() => fadeTo(.85, 1800)).catch(() => { try{ song.volume = .85; }catch(e){} musicBtn.classList.add('muted'); });
+    else fadeTo(.85, 1800);
     musicBtn.classList.remove('muted');
+  }
+  function musicPlay(){
+    if(songBlobUrl){ startPlayback(); return; }
+    // tapped before the download finished: unlock audio inside the tap, then start as soon as the song arrives
+    songPending = true; musicBtn.classList.remove('muted');
+    song.src = SILENT; const pr = song.play(); if(pr) pr.catch(() => {});
   }
   function musicStart(){
     if(musicWanted) return;
