@@ -374,6 +374,10 @@ h2.title{font-family:"Pinyon Script",cursive;font-weight:400;font-size:50px;line
 
 /* ---------- CLOSING ---------- */
 #closing{padding-bottom:120px}
+#closing .credit{display:block;margin:44px auto 0;width:max-content;max-width:100%;font-size:12.5px;font-style:italic;letter-spacing:.04em;
+  color:var(--gold);opacity:.85;text-decoration:none;padding:6px 10px;border-top:1px solid rgba(212,168,75,.35)}
+#closing .credit b{font-family:Cinzel,serif;font-style:normal;font-weight:400;font-size:10.5px;letter-spacing:.14em;color:var(--gold-hi)}
+#closing .credit:active,#closing .credit:hover{opacity:1}
 .close-mandala{position:absolute;bottom:-260px;left:50%;width:560px;height:560px;margin-left:-280px;opacity:.14;z-index:0}
 .close-mandala svg{width:100%;height:100%;animation:spin 140s linear infinite reverse}
 .blessing{font-size:22px;font-style:italic;line-height:1.6;color:#f4dcae;max-width:330px;margin:18px auto 0}
@@ -503,6 +507,77 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (min-width:481px) and (hover:hover) and (pointer:fine){
   body::before{content:"Best viewed on your phone";position:fixed;bottom:18px;left:0;right:0;text-align:center;
     font-family:Cinzel,serif;font-size:10px;letter-spacing:.4em;color:rgba(212,168,75,.35);pointer-events:none}
+}
+
+/* ================= DESKTOP: full-screen layout =================
+   Only for wide, landscape screens (laptops, desktops, tablets held sideways).
+   Phones and foldables never match this, so they keep the phone layout above. */
+@media (min-width:1000px) and (min-aspect-ratio:5/4){
+  :root{--w:100%}
+  body::before{display:none}
+  #app{box-shadow:none}
+
+  /* cover: doors fill the screen, mandala sized to the height, text above and below it */
+  .door .mandala,.door.l .mandala,.door.r .mandala{--md:min(54vh,40vw);width:var(--md)}
+  .door.l .mandala{right:calc(var(--md) / -2)}
+  .door.r .mandala{left:calc(var(--md) / -2)}
+  .intro-top{top:7%}.intro-bottom{bottom:7%}
+  .knocker{top:calc(50% + min(54vh,40vw) / 2 + 16px)}
+  .corner{width:64px;height:64px}
+
+  /* shared */
+  .sec{padding:120px 7vw}
+  h2.title{font-size:68px}
+  .eyebrow{font-size:12.5px}
+  .divider{width:min(72%,420px)}
+
+  /* hero */
+  #hero{padding:190px 7vw 100px}
+  .hero-mandala{width:min(1000px,120vh);height:min(1000px,120vh);margin:calc(min(1000px,120vh) / -2) 0 0 calc(min(1000px,120vh) / -2)}
+  .toran{height:200px}
+  .inv-card{max-width:460px;padding:70px 34px 64px}
+
+  /* invitation */
+  .invite-bn{font-size:25px}
+  .lead{font-size:23px;max-width:620px}
+  .couple{max-width:760px;margin:56px auto 0;zoom:1.2}
+
+  /* date: ring on the left, countdown + venue on the right */
+  #date{display:grid;grid-template-columns:1fr 1fr;column-gap:6vw;align-items:center}
+  #date .eyebrow,#date .title{grid-column:1/-1}
+  #date .date-ring{grid-column:1;grid-row:3/span 2;justify-self:end;margin:40px 0 0;zoom:1.3}
+  #date .countdown{grid-column:2;grid-row:3;justify-self:start;width:min(440px,100%);max-width:none;margin:50px 0 0}
+  #date .venue{grid-column:2;grid-row:4;justify-self:start;width:min(440px,100%);max-width:none;margin:22px 0 0}
+
+  /* party: words on the left, the venue scene fills the height on the right */
+  #party{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto auto 1fr;column-gap:5vw;padding:9vh 7vw}
+  #party > .eyebrow{grid-column:1;grid-row:2}
+  #party > .title{grid-column:1;grid-row:3;font-size:84px}
+  #party > .sub{grid-column:1;grid-row:4;font-size:24px}
+  #party .sub b{font-size:13px;margin-top:14px}
+  #party .party-stage{grid-column:2;grid-row:1/-1;margin:0;height:82vh;aspect-ratio:400/520}
+  #party .party-stage > svg:first-child{height:100%;width:100%}
+
+  /* rituals: heading on the left, timeline on the right */
+  #rituals{display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:6vw;padding:130px 9vw}
+  #rituals > .eyebrow{grid-column:1;grid-row:2}
+  #rituals > .title{grid-column:1;grid-row:3;font-size:84px}
+  #rituals > .divider{grid-column:1;grid-row:4}
+  #rituals .timeline{grid-column:2;grid-row:1/-1;margin:0;max-width:560px}
+  .tl-item .bn{font-size:28px}
+  .tl-item h4{font-size:12px}
+  .tl-item p{font-size:20px}
+  .tl-item{padding-bottom:48px}
+
+  /* closing */
+  #closing{padding-bottom:130px}
+  .close-mandala{width:900px;height:900px;margin-left:-450px;bottom:-420px}
+  .blessing{font-size:27px;max-width:620px}
+  .close-names{font-size:64px}
+  .close-names .amp{font-size:36px}
+  .hashtag{font-size:14px}
+  .thanks{font-size:38px}
+  #closing .credit{font-size:14px}#closing .credit b{font-size:11.5px}
 }
 </style>
 </head>
@@ -1006,6 +1081,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         OPEN AGAIN
       </button>
     </div>
+    <a class="credit" href="mailto:sumitmanofficial@gmail.com">Brought to you by <b>Sumitman Softwares Pvt Ltd</b></a>
   </section>
 
 </main>
@@ -1015,6 +1091,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 (() => {
   const $ = s => document.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DESK = matchMedia('(min-width:1000px) and (min-aspect-ratio:5/4)');   // full-screen desktop layout
   if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
 
@@ -1101,7 +1178,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
   /* ---------- Toran strings ---------- */
   const strings = $('#strings');
-  for(let i=0;i<11;i++){
+  const nStr = DESK.matches ? Math.round(innerWidth/38) : 11;   // phones: 11, as always
+  for(let i=0;i<nStr;i++){
     const d = document.createElement('div');
     d.className = 'str' + (i%2 ? ' y' : '');
     const h = [70,112,84,128,64][i%5];
@@ -1171,7 +1249,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   // gold glitter bursts from the knot, then trails the two ribbon ends as they draw away
   function ribbonTrail(){
     if(reduce) return;
-    const cx = W/2, cy = H/2, half = Math.min(W,480)/2, dur = 1050;
+    const cx = W/2, cy = H/2, half = (DESK.matches ? W : Math.min(W,480))/2, dur = 1050;
     for(let i=0;i<30;i++){ const a = i/30*6.28 + Math.random()*.2, sp = .8+Math.random()*2.2, r = 66 + Math.random()*8;
       addSpark(cx + Math.cos(a)*r, cy + Math.sin(a)*r, Math.cos(a)*sp, Math.sin(a)*sp, true); }
     setTimeout(() => {
@@ -1441,9 +1519,32 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     const hs = G('hearts');
     for(let i=0;i<6;i++) mk('path', {d:'M0 5 C-7 -1 -11 -8 -6 -12 C-3 -14 0 -11 0 -9 C0 -11 3 -14 6 -12 C11 -8 7 -1 0 5Z', class:'heart',
       transform:`translate(${(186+i*6).toFixed(0)} 420)`, style:`--hd:${(i*.5).toFixed(1)}s;--hx:${((i-2.5)*14).toFixed(0)}px`}, hs);
+    // desktop: the scene widens to fill the screen (sky, hills and ground continue to both sides)
+    const svg0 = stars.ownerSVGElement;
+    if(DESK.matches){
+      const hills = [...svg0.querySelectorAll(':scope > path')].filter(p => /V820 H0Z$/.test(p.getAttribute('d')));
+      hills.forEach((h, j) => { h.id = 'hill' + j;
+        for(let k=-6;k<=6;k++){ if(!k) continue;
+          const tr = k % 2 ? `translate(${400*k + 400} 0) scale(-1 1)` : `translate(${400*k} 0)`;
+          h.after(mk('use', {href:'#hill' + j, transform:tr})); } });
+      svg0.querySelectorAll(':scope > rect[width="400"]').forEach(r => { r.setAttribute('x', -2600); r.setAttribute('width', 5600); });
+      const warm = svg0.querySelector(':scope > ellipse[fill="url(#warmG)"]'); if(warm) warm.setAttribute('rx', 640);   // softer, wider glow
+      for(let i=0;i<90;i++){ const cx = -1400 + Math.random()*3200, cy = 10 + Math.random()*320;
+        if(cx > -10 && cx < 410) continue;
+        mk('circle', {cx:cx.toFixed(1), cy:cy.toFixed(1), r:(.5+Math.random()*1.2).toFixed(2), fill:'#fff3d6', class:'star',
+          style:`--tw:${(2+Math.random()*3).toFixed(1)}s;--td:${(-Math.random()*4).toFixed(1)}s`}, stars); }
+    }
     // moving parts (stars, clouds, lights, plants, mandap front, couple) go to their own layer
-    const svg = stars.ownerSVGElement, kids = [...svg.children], firstUse = kids.findIndex(n => n.tagName === 'use');
+    const svg = stars.ownerSVGElement, kids = [...svg.children], firstUse = kids.findIndex(n => n.tagName === 'use' && n.getAttribute('href') === '#banana');
     fgLayer(svg, [stars, G('cloudA'), G('cloudB'), svg.querySelector(':scope > g > .glowdot').parentNode, ...kids.slice(firstUse)]);
+    // keep the scene's width matched to the screen, so nothing is cropped off the top
+    const stage = svg.parentNode, layers = [...stage.querySelectorAll(':scope > svg')];
+    const fitStory = () => {
+      let vb = '0 0 400 820';
+      if(DESK.matches && stage.clientHeight){ const w = 820 * stage.clientWidth / stage.clientHeight; vb = `${(200 - w/2).toFixed(1)} 0 ${w.toFixed(1)} 820`; }
+      layers.forEach(l => l.setAttribute('viewBox', vb));
+    };
+    fitStory(); addEventListener('resize', fitStory);
   })();
 
   const seg = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
