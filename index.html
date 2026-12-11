@@ -430,7 +430,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .party-stage{position:relative;margin:26px -26px 0;}
 .party-stage svg{display:block;width:100%;height:auto}
 #party .bulb{opacity:.12;transition:opacity .5s ease var(--on,0s)}
-#party.on .bulb{opacity:1;animation:bulbTw var(--tw,2.6s) ease-in-out var(--td,0s) infinite}
+#party.on .bulb{opacity:1}
+#party.on .twg{animation:bulbTw var(--tw,2.6s) ease-in-out var(--td,0s) infinite}
 @keyframes bulbTw{50%{opacity:.45}}
 #party .hall-glow{opacity:0;transition:opacity 1.6s ease .4s}
 #party.on .hall-glow{opacity:1}
@@ -449,7 +450,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @keyframes noteUp{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--nx,10px),-70px)}}
 #party .fw{opacity:0;transform-box:fill-box;transform-origin:center;animation:fw 3.8s ease-out var(--fd,0s) infinite}
 @keyframes fw{0%,8%{opacity:0;transform:scale(.2)}14%{opacity:1}40%{opacity:0;transform:scale(1.1)}100%{opacity:0;transform:scale(1.1)}}
-@media (prefers-reduced-motion:reduce){#party .bob,#party .wave,#party .beat,#party .chand-in,#party .note,#party .fw,#party.on .bulb{animation:none}}
+@media (prefers-reduced-motion:reduce){#party .bob,#party .wave,#party .beat,#party .chand-in,#party .note,#party .fw,#party.on .twg{animation:none}}
 #party .beam{transform-origin:0 0;animation:beam 6s ease-in-out infinite alternate;opacity:0;transition:opacity 1.4s ease .8s}
 #party .beam.b2{animation-delay:-3s}
 #party.on .beam{opacity:1}
@@ -462,6 +463,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #party .couple-in{opacity:0;transform:translateY(20px) scale(.96);transition:opacity 1s ease .2s,transform 1.2s var(--ease-out) .2s}
 #party.on .couple-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#party .beam,#party .sway2,#party .heart2,#party .dust{animation:none}}
+/* speed (mostly for iPhone/Safari): freeze what is off screen, and keep the moving
+   parts of each scene in their own layer so the still background is drawn only once */
+.idle,.idle *,#intro.done *{animation-play-state:paused!important}
+.fg-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
+.party-stage .fg-layer{height:100%}
+@supports (-webkit-touch-callout:none){
+  #autoBtn,#musicBtn{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(42,5,9,.9)}
+}
 /* music toggle: dancing gold bars while the song plays */
 #musicBtn{position:fixed;z-index:45;bottom:calc(18px + env(safe-area-inset-bottom));left:max(16px,calc(50% - var(--w) / 2 + 16px));
   width:46px;height:46px;border-radius:50%;border:1px solid rgba(212,168,75,.6);cursor:pointer;display:grid;place-items:center;
@@ -1181,7 +1190,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       addPetal(cx + (Math.random()-.5)*40, cy + (Math.random()-.5)*40, Math.cos(a)*sp, Math.sin(a)*sp - 3, true);
     }
   }
-  let last = performance.now(), spawnT = 0;
+  let last = performance.now(), spawnT = 0, drew = true;
   function tick(now){
     const dt = Math.min((now-last)/16.67, 3); last = now;
     if(!reduce){
@@ -1191,6 +1200,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         spawnT=0; if(parts.filter(p=>p.k!=='dust').length < 14) addPetal(Math.random()*W, -20, (Math.random()-.5)*.4, .6+Math.random()*.6, false);
       }
     }
+    if(!parts.length && !drew){ requestAnimationFrame(tick); return; }   // nothing on screen: skip the clear
+    drew = parts.length > 0;
     ctx.clearRect(0,0,W,H);
     for(let i=parts.length-1;i>=0;i--){
       const p = parts[i];
@@ -1389,13 +1400,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   /* ---------- Couple story: scroll drives the scene ----------
      walk in → Shubho Drishti (leaves lowered) → Mala Badal (garlands float across) → sindoor & final pose */
   const SV = 'http://www.w3.org/2000/svg';
+  function fgLayer(svg, nodes){
+    const fg = document.createElementNS(SV, 'svg');
+    ['viewBox','preserveAspectRatio'].forEach(a => svg.hasAttribute(a) && fg.setAttribute(a, svg.getAttribute(a)));
+    fg.setAttribute('class', 'fg-layer'); fg.setAttribute('aria-hidden', 'true');
+    nodes.forEach(n => n && fg.appendChild(n)); svg.after(fg); return fg;
+  }
   const mk = (tag, attrs, parent) => { const e = document.createElementNS(SV, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
   const storyEl = $('#story');
   const G = id => document.getElementById(id);
   (function buildStory(){
     const stars = G('stars');
-    for(let i=0;i<34;i++) mk('circle', {cx:(Math.random()*400).toFixed(1), cy:(10+Math.random()*300).toFixed(1), r:(.5+Math.random()*1.2).toFixed(2), fill:'#fff3d6', class:'star',
-      style:`--tw:${(2+Math.random()*3).toFixed(1)}s;--td:${(-Math.random()*4).toFixed(1)}s`}, stars);
+    for(let i=0;i<34;i++){ const cx = Math.random()*400, cy = 10+Math.random()*300;
+      if(Math.hypot(cx-318, cy-150) < 40){ i--; continue; }   // keep stars off the moon
+      mk('circle', {cx:cx.toFixed(1), cy:cy.toFixed(1), r:(.5+Math.random()*1.2).toFixed(2), fill:'#fff3d6', class:'star',
+      style:`--tw:${(2+Math.random()*3).toFixed(1)}s;--td:${(-Math.random()*4).toFixed(1)}s`}, stars); }
     const ad = G('alpanaDots');
     for(let i=0;i<28;i++){ const a = i/28*Math.PI*2; mk('circle', {cx:(200+Math.cos(a)*140).toFixed(1), cy:(652+Math.sin(a)*24.5).toFixed(1), r:1.8}, ad); }
     // marigold swags hanging from the canopy, with little lights
@@ -1422,6 +1441,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     const hs = G('hearts');
     for(let i=0;i<6;i++) mk('path', {d:'M0 5 C-7 -1 -11 -8 -6 -12 C-3 -14 0 -11 0 -9 C0 -11 3 -14 6 -12 C11 -8 7 -1 0 5Z', class:'heart',
       transform:`translate(${(186+i*6).toFixed(0)} 420)`, style:`--hd:${(i*.5).toFixed(1)}s;--hx:${((i-2.5)*14).toFixed(0)}px`}, hs);
+    // moving parts (stars, clouds, lights, plants, mandap front, couple) go to their own layer
+    const svg = stars.ownerSVGElement, kids = [...svg.children], firstUse = kids.findIndex(n => n.tagName === 'use');
+    fgLayer(svg, [stars, G('cloudA'), G('cloudB'), svg.querySelector(':scope > g > .glowdot').parentNode, ...kids.slice(firstUse)]);
   })();
 
   const seg = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
@@ -1507,6 +1529,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     if(cap !== lastCap){ caps.forEach((c, i) => c.classList.toggle('on', i === cap)); lastCap = cap; }
   }
 
+  /* ---------- freeze animations in sections that are off screen ---------- */
+  if('IntersectionObserver' in window){
+    const idleIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle', !e.isIntersecting)), {rootMargin:'120px 0px'});
+    document.querySelectorAll('section').forEach(sec => idleIO.observe(sec));
+  }
+
   /* ---------- Party at the venue: lights switch on, guests dance ---------- */
   (function buildParty(){
     const party = $('#party'); if(!party) return;
@@ -1534,26 +1562,30 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       const g = mk('g', {class:'chand ' + c, transform:`translate(${x} 0)`}, ch);
       const gi = mk('g', {class:'chand-in'}, g);
       mk('line', {x1:0, y1:0, x2:0, y2:len, stroke:'#d4a84b', 'stroke-width':1.5}, gi);
-      mk('circle', {cx:0, cy:len+20, r:34, fill:'url(#bulbG)', class:'bulb', opacity:.9, style:'--tw:3.4s'}, gi);
+      mk('circle', {cx:0, cy:len+20, r:34, fill:'url(#bulbG)', class:'bulb', opacity:.9}, mk('g', {class:'twg', style:'--tw:3.4s'}, gi));
       mk('path', {d:`M-26 ${len+8} Q0 ${len+30} 26 ${len+8}`, fill:'none', stroke:'#f6e2a6', 'stroke-width':2.2}, gi);
       mk('path', {d:`M-16 ${len+2} Q0 ${len+18} 16 ${len+2}`, fill:'none', stroke:'#f6e2a6', 'stroke-width':1.8}, gi);
       for(let i=-3;i<=3;i++){ const cx = i*8.5, cy = len + 8 + (9 - Math.abs(i)*2.6) + 4;
         mk('line', {x1:cx, y1:cy-6, x2:cx, y2:cy+6, stroke:'#fff3c4', 'stroke-width':1}, gi);
         mk('path', {d:`M${cx} ${cy+5} l-2.4 4 l2.4 4 l2.4 -4z`, fill:'#e9f6ff', opacity:.9}, gi); }
-      for(let i=-2;i<=2;i++) mk('circle', {cx:i*13, cy:len+4-Math.abs(i)*1.5, r:3, fill:'#fff6cc', class:'bulb', style:`--tw:${R(1.6,3).toFixed(1)}s;--td:${-R(0,2).toFixed(1)}s`}, gi);
+      const tg = mk('g', {class:'twg', style:`--tw:${R(1.6,3).toFixed(1)}s;--td:${-R(0,2).toFixed(1)}s`}, gi);
+      for(let i=-2;i<=2;i++) mk('circle', {cx:i*13, cy:len+4-Math.abs(i)*1.5, r:3, fill:'#fff6cc', class:'bulb'}, tg);
     });
     // fairy lights: three swags that switch on bulb by bulb
-    const lt = P('lights'); let n = 0;
+    const lt = P('lights'); let n = 0, twg = [];
     [[0, 60, 400, 60, 46], [0, 118, 400, 118, 40], [-10, 360, 410, 360, -24]].forEach(([x1, y1, x2, y2, sag], row) => {
       const pts = []; for(let k=0;k<=24;k++){ const t = k/24; pts.push([x1+(x2-x1)*t, y1+(y2-y1)*t + Math.sin(Math.PI*t)*sag]); }
       mk('path', {d:'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'), fill:'none', stroke:'#3a1a10', 'stroke-width':1, opacity:.8}, lt);
+      if(!twg.length) for(let t=0;t<4;t++) twg.push(mk('g', {class:'twg', style:`--tw:${[2.2,2.9,1.9,3.3][t]}s;--td:${-t*.6}s`}, lt));
       pts.forEach(([x, y], k) => {
         const col = ['#ffe08a','#fff6d0','#ffc35c','#ffd3e0'][(k+row)%4];
-        mk('circle', {cx:x.toFixed(1), cy:(y+3).toFixed(1), r:7, fill:'url(#bulbG)', class:'bulb', opacity:.5, style:`--on:${(n*.03).toFixed(2)}s;--tw:${R(1.8,3.4).toFixed(1)}s;--td:${(n*.03 + R(0,1.5)).toFixed(2)}s`}, lt);
-        mk('circle', {cx:x.toFixed(1), cy:(y+3).toFixed(1), r:2.2, fill:col, class:'bulb', style:`--on:${(n*.03).toFixed(2)}s;--tw:${R(1.8,3.4).toFixed(1)}s;--td:${(n*.03 + R(0,1.5)).toFixed(2)}s`}, lt);
+        const tg = twg[n % 4];   // lights twinkle in four groups instead of one by one
+        mk('circle', {cx:x.toFixed(1), cy:(y+3).toFixed(1), r:7, fill:'url(#bulbG)', class:'bulb', opacity:.5, style:`--on:${(n*.03).toFixed(2)}s`}, tg);
+        mk('circle', {cx:x.toFixed(1), cy:(y+3).toFixed(1), r:2.2, fill:col, class:'bulb', style:`--on:${(n*.03).toFixed(2)}s`}, tg);
         n++;
       });
     });
+    twg.forEach(g => lt.appendChild(g));
     const fd = P('floorDots');
     for(let i=0;i<26;i++) mk('ellipse', {cx:R(0,400).toFixed(0), cy:R(412,470).toFixed(0), rx:R(6,16).toFixed(0), ry:2, }, fd);
 
@@ -1746,6 +1778,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     [[16,'suit'],[72,'saree'],[330,'saree'],[386,'kid']].forEach(([x, k], i) => guest(x, 470, 1.04, k, i + 8));
     [[40,'saree'],[100,'dhaki'],[140,'suit'],[264,'saree'],[312,'panjabi'],[366,'suit']].forEach(([x, k], i) => guest(x, 504, 1.15, k, i + 12));
     buildCouple();
+    // moving parts (fireworks, lights, chandeliers, guests, couple, dust) go to their own layer
+    const psvg = ar.ownerSVGElement, fwg = mk('g', {}, null);
+    ar.querySelectorAll('.fw').forEach(g => fwg.appendChild(g));
+    const pk = [...psvg.children];
+    fgLayer(psvg, [fwg, P('chands'), P('lights'), ...pk.slice(pk.indexOf(P('floorDots')) + 1)]);
     new IntersectionObserver(es => es.forEach(e => party.classList.toggle('on', e.isIntersecting)), {threshold:.25}).observe(party);
   })();
 
