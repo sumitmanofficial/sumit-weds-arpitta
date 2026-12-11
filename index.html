@@ -1278,9 +1278,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       const c = await caches.open(SONG_CACHE);
       let r = await c.match(SONG_URL);
       if(!r){
-        const net = await fetch(SONG_URL);
-        if(!net.ok) throw 0;
-        await c.put(SONG_URL, net.clone()); r = net;
+        // always ask for the complete file (a browser may hold a partial copy from earlier streaming)
+        const net = await fetch(SONG_URL, {cache:'reload'});
+        if(net.status !== 200) throw 0;
+        const blob = await net.blob();
+        r = new Response(blob, {headers:{'Content-Type':'audio/mpeg'}});
+        await c.put(SONG_URL, r.clone());
       }
       songIsReady(URL.createObjectURL(await r.blob()));
     }catch(e){ songIsReady(SONG_URL); }                         // no cache support: let the browser buffer it directly
